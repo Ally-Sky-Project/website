@@ -6,6 +6,11 @@
   margin: 0 0 2rem;
 }
 
+.about-layout--single {
+  grid-template-columns: 1fr;
+  max-width: var(--site-prose-max, 35rem);
+}
+
 .about-page {
   --about-indent: 1.35rem;
   max-width: none;
@@ -178,6 +183,25 @@
   margin-left: var(--about-indent);
   padding-left: 0.85rem;
   border-left: 1px solid rgba(232, 238, 244, 0.1);
+}
+
+.about-page section.about-news > ul {
+  margin-bottom: 0;
+  list-style: none;
+}
+
+.about-page section.about-news > ul > li {
+  margin: 0 0 0.85rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.about-page section.about-news > ul > li:last-child {
+  margin-bottom: 0;
+}
+
+.about-page section.about-news code {
+  font-size: 0.75rem;
 }
 
 .about-page p {

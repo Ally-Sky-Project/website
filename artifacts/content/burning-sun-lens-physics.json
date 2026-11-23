@@ -1,0 +1,141 @@
+{
+  "title": "The Physics Lens: Collapse, Turbulence & Radiative Heat",
+  "mapping_label": "Physical mapping",
+  "represents": "Gravity, harmonic resonance, entropy, and thermal radiation",
+  "key_lyric_anchor": "Like a pop riff that once it comes undone / It's more like an exploding sun",
+  "premise": "The song is an observation of a closed physical system undergoing gravitational collapse and thermodynamic phase transition—where ordered harmonic motion breaks down into chaotic turbulence and pure radiative heat.",
+  "sections": [
+    {
+      "heading": "Verse 1: Inertial Frames & Low-Entropy Observation",
+      "pairs": [
+        {
+          "lyrics": "Do you hear them talking?\nThey're walking right up and down the street\nDo you know their names?\nOr do you just pass by?",
+          "mapping": "Independent particles moving along separate trajectories without interacting; an isolated observer watching closed trajectories pass through space."
+        },
+        {
+          "lyrics": "Cars in the driveway\nMemorized every license plate tonight\nIt's just nothing better for me to do",
+          "mapping": "Logging discrete boundary conditions and state variables in a static, low-energy system."
+        },
+        {
+          "lyrics": "I'm a sad excuse and that's the truth\nOnly an idiot would write down these words\nBut I'm one step worse",
+          "mapping": "The thermodynamic cost of recording information (Landauer's principle): every bit written down increases entropy elsewhere."
+        }
+      ]
+    },
+    {
+      "heading": "Chorus: Gravitational Potential & Symmetry Breaking",
+      "pairs": [
+        {
+          "lyrics": "It's such a drag\nIt drives you towards me\nYou're my gravitating one",
+          "mapping": "Attractive field forces overcoming inertia, pulling mass inward down a potential energy well."
+        },
+        {
+          "lyrics": "Like a pop riff that\nOnce it comes undone\nIt's more like an\nExploding sun",
+          "mapping": "A stable harmonic oscillator (a clean standing wave) driven past its resonant threshold—breaking symmetry (\"comes undone\") and releasing stored potential energy in a violent exothermic transition."
+        }
+      ]
+    },
+    {
+      "heading": "Verse 2: Fluid Turbulence & Adiabatic Containment",
+      "pairs": [
+        {
+          "lyrics": "But the riptide\nWell, it rips us apart\nGorgeous in confusion\nEndless turmoil it stirs",
+          "mapping": "Laminar flow collapsing into non-linear fluid turbulence (Navier-Stokes eddies)—structurally complex, chaotic, and irreversible."
+        },
+        {
+          "lyrics": "So tell me like\nI wanna listen\nThat it is\nWorth the page\nI paint a sad, depressing picture\nI hold it all inside\nHold it all inside",
+          "mapping": "An insulated, adiabatic vessel trapping internal pressure and kinetic energy without allowing work or heat to escape across the boundary."
+        }
+      ]
+    },
+    {
+      "heading": "Bridge: Electromagnetic Radiation & Excitation",
+      "pairs": [
+        {
+          "lyrics": "But it is a different animal\nStaring at the sun\nAnd still those burning images\nAre etched in my mind",
+          "mapping": "High-frequency photon absorption exciting atomic states and leaving persistent, irreversible energy imprints on the detector."
+        }
+      ]
+    },
+    {
+      "heading": "Outro: Blackbody Radiation & Thermal Equilibrium",
+      "pairs": [
+        {
+          "lyrics": "And I\nI feel a heat\nLike a burning sun\n'Cause I\nI feel it\nLike a burning sun\nLike a burning sun\n\nLike a burning sun\nLike a burning sun\nLike a burning sun\nLike a burning sun",
+          "mapping": "The system finally breaching its containment boundary, radiating pure thermal energy outward as it moves toward maximum entropy."
+        }
+      ]
+    }
+  ],
+  "nested_lenses": [
+    {
+      "id": "astrophysics",
+      "title": "The Stellar Evolution Lens: Life of a Star",
+      "mapping_label": "Astrophysical mapping",
+      "premise": "The narrator isn't a person watching a star; the narrator is the star—experiencing billions of years of nuclear fusion, gravitational compression, and inevitable supernova collapse as an intimate, claustrophobic confession.",
+      "sections": [
+        {
+          "heading": "1. Verse 1: The Stellar Nursery & Main Sequence Isolation",
+          "pairs": [
+            {
+              "lyrics": "Do you hear them talking?\nThey're walking right up and down the street\nDo you know their names?\nOr do you just pass by?",
+              "mapping": "A young protostar forming inside a dense molecular cloud alongside sibling stars in an open cluster. Over millions of years, gravitational tides and galactic rotation drift them apart—passing each other across light-years without ever colliding or truly connecting."
+            },
+            {
+              "lyrics": "Cars in the driveway\nMemorized every license plate tonight\nIt's just nothing better for me to do",
+              "mapping": "Planets locked into predictable, repetitive Keplerian orbits around the star—circling endlessly on fixed tracks while the star sits stationary at the center of its own gravity well."
+            },
+            {
+              "lyrics": "I'm a sad excuse and that's the truth\nOnly an idiot would write down these words\nBut I'm one step worse",
+              "mapping": "The quiet desperation of the Main Sequence phase—burning through hydrogen fuel at a steady, relentless rate, radiating photons into an indifferent vacuum where almost no one is close enough to receive the signal."
+            }
+          ]
+        },
+        {
+          "heading": "2. Chorus: Gravity vs. Radiation Pressure (The Red Giant Instability)",
+          "pairs": [
+            {
+              "lyrics": "It's such a drag\nIt drives you towards me\nYou're my gravitating one",
+              "mapping": "Gravity—the relentless inward pull drawing surrounding matter, gas, and orbiting bodies toward the stellar core."
+            },
+            {
+              "lyrics": "Like a pop riff that\nOnce it comes undone\nIt's more like an\nExploding sun",
+              "mapping": "Hydrostatic equilibrium breaking down. Throughout a star's life, inward gravity is balanced by outward thermal radiation pressure—like a tightly wound musical riff holding tension. The moment hydrogen runs out in the core, that delicate balance snaps (\"comes undone\"), triggering runaway helium flash and violent expansion into an unstable Red Giant / Supergiant."
+            }
+          ]
+        },
+        {
+          "heading": "3. Verse 2: Accretion Disks, Magnetic Storms & Core Compression",
+          "pairs": [
+            {
+              "lyrics": "But the riptide\nWell, it rips us apart\nGorgeous in confusion\nEndless turmoil it stirs",
+              "mapping": "Violent convective zones, coronal mass ejections, and tidal shearing—producing dazzling, iridescent nebulae and plasma loops (\"gorgeous in confusion\") while tearing apart the star's outer layers."
+            },
+            {
+              "lyrics": "So tell me like\nI wanna listen\nThat it is\nWorth the page\nI paint a sad, depressing picture\nI hold it all inside\nHold it all inside",
+              "mapping": "Late-stage stellar nucleosynthesis. As the star fuses heavier and heavier elements—carbon, neon, oxygen, silicon—it builds dense, concentric shells deep inside its core, trapping unimaginable pressure and heat beneath the surface (\"hold it all inside\") right up until iron forms and fusion can no longer generate outward energy."
+            }
+          ]
+        },
+        {
+          "heading": "4. Bridge: The Afterimage of a Supernova",
+          "pairs": [
+            {
+              "lyrics": "But it is a different animal\nStaring at the sun\nAnd still those burning images\nAre etched in my mind",
+              "mapping": "The blinding flash of a Type II supernova—briefly outshining an entire galaxy—and the light echo expanding outward into interstellar space for millennia after the core itself has already collapsed."
+            }
+          ]
+        },
+        {
+          "heading": "5. Outro: Neutron Star / White Dwarf Remnant",
+          "pairs": [
+            {
+              "lyrics": "And I\nI feel a heat\nLike a burning sun\n'Cause I\nI feel it\nLike a burning sun\nLike a burning sun\n\nLike a burning sun\nLike a burning sun\nLike a burning sun\nLike a burning sun",
+              "mapping": "The exposed, ultra-dense stellar core left behind after the outer envelope blows away—a white dwarf or neutron star radiating residual thermal heat for billions of years, trapped in the memory of the star it used to be."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

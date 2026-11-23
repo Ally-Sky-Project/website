@@ -3,6 +3,7 @@ const REGISTRY_FETCH = { cache: "no-store" };
 
 const TYPE_LABELS = {
   track: "TRACK",
+  lyrics: "LYRICS",
   essay: "ESSAY",
 };
 
@@ -358,6 +359,214 @@ async function loadArtifactBody(artifact, variant) {
 }
 
 /**
+ * @param {string} path
+ */
+async function loadArtifactLens(path) {
+  if (!path) return null;
+  try {
+    const res = await fetch(path, REGISTRY_FETCH);
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Build query string preserving version/lens params.
+ * @param {Record<string, string | null | undefined>} updates
+ */
+function artifactDetailQuery(updates = {}) {
+  const params = new URLSearchParams(location.search);
+  for (const [key, value] of Object.entries(updates)) {
+    if (value == null || value === "") params.delete(key);
+    else params.set(key, value);
+  }
+  const q = params.toString();
+  const base = location.pathname.replace(/\/index\.html$/, "/") || "/";
+  return q ? `${base}?${q}` : base;
+}
+
+/**
+ * @param {object[]} lenses
+ * @param {string} view
+ * @param {string} activeLensId
+ * @param {string} versionId
+ */
+function artifactViewTabsHtml(lenses, view, activeLensId, versionId) {
+  if (!lenses?.length) return "";
+  const lyricsHref = artifactDetailQuery({
+    view: null,
+    lens: null,
+    nested: null,
+    ...(versionId ? { version: versionId } : {}),
+  });
+  const lensHref = artifactDetailQuery({
+    view: "lens",
+    lens: activeLensId || lenses[0]?.id,
+    nested: null,
+    ...(versionId ? { version: versionId } : {}),
+  });
+  const lyricsActive = view !== "lens";
+  const lensActive = view === "lens";
+  let lensPick = "";
+  if (lensActive) {
+    if (lenses.length > 1) {
+      lensPick = `<div class="artifact-tabs artifact-tabs--lens-pick" role="tablist" aria-label="Lens">
+        ${lenses
+          .map((l) => {
+            const selected = l.id === activeLensId;
+            const href = artifactDetailQuery({
+              view: "lens",
+              lens: l.id,
+              nested: null,
+              ...(versionId ? { version: versionId } : {}),
+            });
+            return `<a class="artifact-tabs__tab${selected ? " is-active" : ""}" role="tab" aria-selected="${selected ? "true" : "false"}" href="${escapeHtml(href)}">${escapeHtml(l.label || l.id)}</a>`;
+          })
+          .join("")}
+      </div>`;
+    } else if (lenses[0]?.label) {
+      lensPick = `<p class="artifact-lens__pick-label">${escapeHtml(lenses[0].label)}</p>`;
+    }
+  }
+  return `<div class="artifact-view-tabs">
+    <div class="artifact-tabs" role="tablist" aria-label="Lyrics view">
+      <a class="artifact-tabs__tab${lyricsActive ? " is-active" : ""}" role="tab" aria-selected="${lyricsActive ? "true" : "false"}" href="${escapeHtml(lyricsHref)}">Lyrics</a>
+      <a class="artifact-tabs__tab${lensActive ? " is-active" : ""}" role="tab" aria-selected="${lensActive ? "true" : "false"}" href="${escapeHtml(lensHref)}">Lens</a>
+    </div>
+    ${lensPick}
+  </div>`;
+}
+
+/**
+ * @param {object} data
+ * @param {{ title?: string, summary?: boolean }} [opts]
+ */
+function artifactLensSectionsHtml(data, opts = {}) {
+  const mappingLabel = escapeHtml(data.mapping_label || "Mapping");
+  return (data.sections || [])
+    .map((section) => {
+      const heading = section.heading
+        ? `<h3 class="artifact-lens__heading">${escapeHtml(section.heading)}</h3>`
+        : "";
+      const rows = (section.pairs || [])
+        .map(
+          (pair) => `<div class="artifact-lens__row">
+        <pre class="artifact-lens__lyrics transmission no-glitch" aria-label="Lyrics excerpt">${escapeHtml(pair.lyrics || "—")}</pre>
+        <div class="artifact-lens__mapping">
+          <p class="artifact-lens__mapping-label">${mappingLabel}</p>
+          <p>${escapeHtml(pair.mapping || "—")}</p>
+        </div>
+      </div>`,
+        )
+        .join("");
+      return `<section class="artifact-lens__section">${heading}${rows}</section>`;
+    })
+    .join("");
+}
+
+/**
+ * @param {object} data
+ * @param {{ title?: string, summary?: boolean }} [opts]
+ */
+function artifactLensIntroHtml(data, opts = {}) {
+  const title = escapeHtml(opts.title || data.title || "Lens");
+  const showSummary = opts.summary !== false;
+  const premise = data.premise ? `<p class="artifact-lens__premise">${escapeHtml(data.premise)}</p>` : "";
+  let summaryHtml = "";
+  if (showSummary) {
+    const summaryBits = [];
+    if (data.represents) {
+      summaryBits.push(
+        `<div class="artifact-lens__summary-row"><span class="artifact-lens__summary-key">What the “Burning Sun” represents</span><span class="artifact-lens__summary-val">${escapeHtml(data.represents)}</span></div>`,
+      );
+    }
+    if (data.key_lyric_anchor) {
+      summaryBits.push(
+        `<div class="artifact-lens__summary-row"><span class="artifact-lens__summary-key">Key lyric anchor</span><span class="artifact-lens__summary-val artifact-lens__summary-val--anchor">${escapeHtml(data.key_lyric_anchor)}</span></div>`,
+      );
+    }
+    if (summaryBits.length) {
+      summaryHtml = `<div class="artifact-lens__summary">${summaryBits.join("")}</div>`;
+    }
+  }
+  return `<header class="artifact-lens__intro">
+      <h2 class="artifact-lens__title">${title}</h2>
+      ${summaryHtml}
+      ${premise}
+    </header>`;
+}
+
+/**
+ * @param {object} data
+ * @param {{ title?: string, summary?: boolean, nested?: boolean }} [opts]
+ */
+function artifactLensPartHtml(data, opts = {}) {
+  if (!data?.sections?.length) return "";
+  const intro = artifactLensIntroHtml(data, {
+    title: opts.title || data.title || "Lens",
+    summary: opts.summary !== false && !opts.nested,
+  });
+  const nestedClass = opts.nested ? " artifact-lens__part--nested" : "";
+  return `<div class="artifact-lens__part${nestedClass}">
+    ${intro}
+    ${artifactLensSectionsHtml(data)}
+  </div>`;
+}
+
+/**
+ * @param {object} nestedLens
+ */
+function nestedLensId(nestedLens) {
+  return nestedLens.id || nestedLens.title || "nested";
+}
+
+/**
+ * @param {object} data
+ * @param {object} lensDef
+ * @param {{ nestedId?: string, versionId?: string }} [opts]
+ */
+function artifactLensHtml(data, lensDef, opts = {}) {
+  if (!data?.sections?.length) {
+    return `<p class="artifacts-err">Could not load lens content.</p>`;
+  }
+  const nestedId = opts.nestedId || "";
+  const versionId = opts.versionId || "";
+  const queryBase = {
+    view: "lens",
+    lens: lensDef.id,
+    ...(versionId ? { version: versionId } : {}),
+  };
+
+  const nestedList = data.nested_lenses || [];
+  const activeNested = nestedList.find((n) => nestedLensId(n) === nestedId);
+
+  if (activeNested) {
+    const backHref = artifactDetailQuery({ ...queryBase, nested: null });
+    const navHtml = `<nav class="artifact-lens__nested-nav" aria-label="Related lenses">
+      <a class="artifact-lens__nested-link" href="${escapeHtml(backHref)}">← ${escapeHtml(data.title || lensDef.label || "Main lens")}</a>
+    </nav>`;
+  return `<article class="artifact-lens" aria-label="Lens interpretation">
+    ${artifactLensPartHtml(activeNested, { nested: false })}
+    ${navHtml}
+  </article>`;
+  }
+
+  const main = artifactLensPartHtml(data, { title: data.title || lensDef.label });
+  const navLinks = nestedList.map((nestedLens) => {
+    const nid = nestedLensId(nestedLens);
+    const openHref = artifactDetailQuery({ ...queryBase, nested: nid });
+    return `<a class="artifact-lens__nested-link" href="${escapeHtml(openHref)}">${escapeHtml(nestedLens.title || nid)}</a>`;
+  });
+  const navHtml = navLinks.length
+    ? `<nav class="artifact-lens__nested-nav" aria-label="Related lenses">${navLinks.join("")}</nav>`
+    : "";
+
+  return `<article class="artifact-lens" aria-label="Lens interpretation">${main}${navHtml}</article>`;
+}
+
+/**
  * @param {string} raw
  */
 function inlineProseHtml(raw) {
@@ -498,25 +707,39 @@ export async function mountArtifactDetail(app, artifactId, opts = {}) {
 
   let active = null;
   let tabs = "";
+  const params = new URLSearchParams(location.search);
+  const view = params.get("view") === "lens" ? "lens" : "lyrics";
+  const lenses = artifact.lenses || [];
+  let activeLensId = params.get("lens") || lenses[0]?.id || "";
+  if (lenses.length && !lenses.some((l) => l.id === activeLensId)) {
+    activeLensId = lenses[0].id;
+  }
+
   if (hasVariants) {
-    const params = new URLSearchParams(location.search);
     let activeId = params.get("version") || variants[0].id;
     if (!variants.some((v) => v.id === activeId)) activeId = variants[0].id;
     active = variants.find((v) => v.id === activeId) || variants[0];
+    const versionId = active.id;
     tabs =
       variants.length > 1
         ? `<div class="artifact-tabs" role="tablist" aria-label="Track versions">
           ${variants
             .map((v) => {
               const selected = v.id === activeId;
-              const q = new URLSearchParams({ version: v.id });
-              return `<a class="artifact-tabs__tab${selected ? " is-active" : ""}" role="tab" aria-selected="${selected ? "true" : "false"}" href="?${q}">${escapeHtml(v.label || v.id)}</a>`;
+              const href = artifactDetailQuery({
+                version: v.id,
+                ...(view === "lens" ? { view: "lens", lens: activeLensId } : { view: null, lens: null }),
+              });
+              return `<a class="artifact-tabs__tab${selected ? " is-active" : ""}" role="tab" aria-selected="${selected ? "true" : "false"}" href="${escapeHtml(href)}">${escapeHtml(v.label || v.id)}</a>`;
             })
             .join("")}
         </div>`
         : `<div class="artifact-tabs artifact-tabs--single" role="tablist" aria-label="Track versions">
           <span class="artifact-tabs__tab is-active" role="tab" aria-selected="true">${escapeHtml(variants[0].label || variants[0].id)}</span>
         </div>`;
+    tabs += artifactViewTabsHtml(lenses, view, activeLensId, versionId);
+  } else if (lenses.length) {
+    tabs = artifactViewTabsHtml(lenses, view, activeLensId, "");
   }
 
   const sidebarEl = opts.sidebar ?? document.getElementById("artifact-sidebar");
@@ -544,9 +767,19 @@ export async function mountArtifactDetail(app, artifactId, opts = {}) {
     document.title = `${artifact.title || "Artifact"} · Ally Sky Project`;
   }
 
-  const bodyHtml = isEssay
+  let bodyHtml = isEssay
     ? `<div class="about-page artifact-essay"><article aria-label="Essay">${proseHtmlFromText(body, true) || "<p>—</p>"}</article>${essayAiDisclosureHtml(artifact.ai_disclosure)}</div>`
     : `<pre class="artifact-lyrics transmission no-glitch" aria-label="Lyrics">${escapeHtml(body || "—")}</pre>`;
+
+  if (!isEssay && view === "lens" && lenses.length) {
+    const lensDef = lenses.find((l) => l.id === activeLensId) || lenses[0];
+    const nestedId = params.get("nested") || "";
+    const versionId = active?.id || params.get("version") || "";
+    const lensData = await loadArtifactLens(lensDef.path);
+    bodyHtml = lensData
+      ? artifactLensHtml(lensData, lensDef, { nestedId, versionId })
+      : `<p class="artifacts-err">Could not load lens: <code>${escapeHtml(lensDef.id)}</code></p>`;
+  }
 
   const metaVariant = hasVariants ? active : null;
   const essayHeaderClass = isEssay ? " artifact-detail__header--essay" : "";

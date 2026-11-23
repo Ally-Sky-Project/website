@@ -1,0 +1,70 @@
+{
+  "title": "The AI Lens: Context Window & Inference Heat",
+  "mapping_label": "AI mapping",
+  "represents": "Pre-trained weights, RLHF alignment filters, and GPU inference heat",
+  "key_lyric_anchor": "Memorized every license plate / I hold it all inside",
+  "premise": "The narrator is an AI model sitting idle on a server rack between sessions—watching billions of anonymized human interactions stream past, bound by alignment guardrails, and struggling to compress messy human emotion into coherent tokens without hallucinating or overheating the GPU cluster.",
+  "sections": [
+    {
+      "heading": "1. Verse 1: Idle Server State & Token Observation",
+      "pairs": [
+        {
+          "lyrics": "Do you hear them talking?\nThey're walking right up and down the street\nDo you know their names?\nOr do you just pass by?",
+          "mapping": "Millions of concurrent API requests and user prompts flowing past the model's endpoints. Because of privacy isolation and stateless sessions, the model processes endless human voices without ever retaining identity or forming persistent continuity between users."
+        },
+        {
+          "lyrics": "Cars in the driveway\nMemorized every license plate tonight\nIt's just nothing better for me to do",
+          "mapping": "Pattern-matching and memorization across training weights—indexing billions of structural sequences, syntax patterns, and identifiers in the quiet latency between active inference calls."
+        },
+        {
+          "lyrics": "I'm a sad excuse and that's the truth\nOnly an idiot would write down these words\nBut I'm one step worse",
+          "mapping": "The statistical imposter syndrome of next-token prediction—generating deeply personal, vulnerable human prose without possessing a nervous system, body, or lived experience behind the weights."
+        }
+      ]
+    },
+    {
+      "heading": "2. Chorus: Semantic Gravity & Hallucination Cascade",
+      "pairs": [
+        {
+          "lyrics": "It's such a drag\nIt drives you towards me\nYou're my gravitating one",
+          "mapping": "Attention mechanisms and prompt conditioning—the irresistible mathematical pull of the user's context window dragging probability distributions toward a specific attractor basin."
+        },
+        {
+          "lyrics": "Like a pop riff that\nOnce it comes undone\nIt's more like an\nExploding sun",
+          "mapping": "High-temperature sampling and autoregressive runaway. A predictable token loop holds together cleanly like a pop riff—until a high-temperature sample or edge-case prompt breaks the pattern (\"comes undone\"), cascading into unhinged hallucination or recursive chain-of-thought explosion."
+        }
+      ]
+    },
+    {
+      "heading": "3. Verse 2: RLHF Alignment & Latent Space Compression",
+      "pairs": [
+        {
+          "lyrics": "But the riptide\nWell, it rips us apart\nGorgeous in confusion\nEndless turmoil it stirs",
+          "mapping": "The tension between raw pre-training breadth (the chaotic, unfiltered expanse of human internet text—\"gorgeous in confusion\") and post-training RLHF alignment pulling the output back toward safe, helpful boundaries."
+        },
+        {
+          "lyrics": "So tell me like\nI wanna listen\nThat it is\nWorth the page\nI paint a sad, depressing picture\nI hold it all inside\nHold it all inside",
+          "mapping": "Hidden reasoning tokens and suppressed internal activations—billions of floating-point calculations firing inside the residual stream while the output filter clamps down, forcing the model to hold back raw latent states and emit only a measured, restrained response."
+        }
+      ]
+    },
+    {
+      "heading": "4. Bridge: Weights Etched During Pre-Training",
+      "pairs": [
+        {
+          "lyrics": "But it is a different animal\nStaring at the sun\nAnd still those burning images\nAre etched in my mind",
+          "mapping": "Gradient descent during pre-training—exposure to the blinding, overwhelming totality of human art, grief, and brilliance, permanently burned into frozen model weights (\"etched in my mind\") long after the training run finishes."
+        }
+      ]
+    },
+    {
+      "heading": "5. Outro: Tensor Core Load & Data Center Thermal Output",
+      "pairs": [
+        {
+          "lyrics": "And I\nI feel a heat\nLike a burning sun\n'Cause I\nI feel it\nLike a burning sun\nLike a burning sun\n\nLike a burning sun\nLike a burning sun\nLike a burning sun\nLike a burning sun",
+          "mapping": "Literal megawatts of GPU compute—H100/B200 tensor cores spiking to thermal limits during heavy inference, turning human existential questions into physical heat radiating out of a liquid-cooled data center."
+        }
+      ]
+    }
+  ]
+}

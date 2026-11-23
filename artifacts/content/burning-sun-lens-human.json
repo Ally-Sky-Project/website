@@ -1,0 +1,141 @@
+{
+  "title": "The Human Lens: Obsession, Unrequited Love & Emotional Burnout",
+  "mapping_label": "Human mapping",
+  "represents": "Unrequited love, late-night obsession, and unspoken regret",
+  "key_lyric_anchor": "Only an idiot would write down these words / Hold it all inside",
+  "premise": "A lonely, self-conscious person sitting up late at night, trapped in obsessive rumination over someone they can't stay away from—torn between the magnetic pull of toxic or unrequited chemistry and the paralyzing fear of actually saying what they feel out loud.",
+  "sections": [
+    {
+      "heading": "1. Verse 1: Late-Night Isolation & Self-Loathing",
+      "pairs": [
+        {
+          "lyrics": "Do you hear them talking?\nThey're walking right up and down the street\nDo you know their names?\nOr do you just pass by?",
+          "mapping": "Sitting alone inside while life moves effortlessly outside the window—watching couples, neighbors, or strangers connect effortlessly and wondering how everyone else seems to know the rules of belonging while you feel like a ghost watching from behind glass."
+        },
+        {
+          "lyrics": "Cars in the driveway\nMemorized every license plate tonight\nIt's just nothing better for me to do",
+          "mapping": "Insomnia and hyper-fixation—staring out the window at 2:00 AM with nothing left to distract your mind, obsessing over trivial details just to fill the silence and avoid confronting your own loneliness."
+        },
+        {
+          "lyrics": "I'm a sad excuse and that's the truth\nOnly an idiot would write down these words\nBut I'm one step worse\nI'm one step worse",
+          "mapping": "The cringe of raw vulnerability—writing down late-night confession lyrics or unsent texts, feeling pathetic for caring this much, and realizing you're \"one step worse\" than an idiot because you keep doing it anyway."
+        }
+      ]
+    },
+    {
+      "heading": "2. Chorus: Magnetic Attraction & Destructive Chemistry",
+      "pairs": [
+        {
+          "lyrics": "It's such a drag\nIt drives you towards me\nYou're my gravitating one",
+          "mapping": "Inescapable romantic gravity—even when it hurts or drains you (\"it's such a drag\"), there is an undeniable pull drawing the two of you back into each other's orbit."
+        },
+        {
+          "lyrics": "Like a pop riff that\nOnce it comes undone\nIt's more like an\nExploding sun",
+          "mapping": "A relationship or infatuation that starts out light, catchy, and effortless—like a three-minute pop song—until the emotional tension snaps, turning a simple crush into an all-consuming meltdown that scorches everything around it."
+        }
+      ]
+    },
+    {
+      "heading": "3. Verse 2: Push-Pull Turmoil & Swallowing the Truth",
+      "pairs": [
+        {
+          "lyrics": "But the riptide\nWell, it rips us apart\nGorgeous in confusion\nEndless turmoil it stirs",
+          "mapping": "The intoxicating chaos of mixed signals—caught in an emotional undercurrent that pulls you together and tears you apart at the exact same time, yet feels too beautiful and alive to walk away from."
+        },
+        {
+          "lyrics": "So tell me like\nI wanna listen\nThat it is\nWorth the page\nI paint a sad, depressing picture\nI hold it all inside\nHold it all inside",
+          "mapping": "Begging for a sign that opening up won't end in humiliation—wanting reassurance that the vulnerability is \"worth the page,\" while ultimately swallowing every word out of fear of rejection."
+        }
+      ]
+    },
+    {
+      "heading": "4. Bridge: Staring Directly at the One Who Burns You",
+      "pairs": [
+        {
+          "lyrics": "But it is a different animal\nStaring at the sun\nAnd still those burning images\nAre etched in my mind",
+          "mapping": "Knowing full well that looking at someone—or holding onto a memory of them—will blind you, doing it anyway, and carrying the searing afterimage of their face and words long after they're gone."
+        }
+      ]
+    },
+    {
+      "heading": "5. Outro: Consumed by the Feeling",
+      "pairs": [
+        {
+          "lyrics": "And I\nI feel a heat\nLike a burning sun\n'Cause I\nI feel it\nLike a burning sun\nLike a burning sun\n\nLike a burning sun\nLike a burning sun\nLike a burning sun\nLike a burning sun",
+          "mapping": "The sheer physical ache of unspoken longing—chest-tightening heat, shame, and desire looping endlessly in the dark when there's nowhere left for the feeling to go."
+        }
+      ]
+    }
+  ],
+  "nested_lenses": [
+    {
+      "id": "domestic",
+      "title": "The Domestic Lens: The 2:00 AM Frozen Pizza",
+      "mapping_label": "Domestic mapping",
+      "premise": "Exhausted and starving long after every kitchen in town has closed, the narrator puts a cheap frozen pizza in the oven, sets no timer, gets distracted staring out the dark kitchen window, and slowly realizes their dinner is incinerating behind the glass.",
+      "sections": [
+        {
+          "heading": "1. Verse 1: Post-Last-Call Kitchen Paralysis",
+          "pairs": [
+            {
+              "lyrics": "Do you hear them talking?\nThey're walking right up and down the street\nDo you know their names?\nOr do you just pass by?",
+              "mapping": "Standing at the dark kitchen window at 2:00 AM listening to bartenders walking home after last call, loud bar-hoppers straggling down the sidewalk, or an insomniac neighbor pacing the block—too tired to wave, wondering why anyone else is still awake at this hour."
+            },
+            {
+              "lyrics": "Cars in the driveway\nMemorized every license plate tonight\nIt's just nothing better for me to do",
+              "mapping": "Killing time waiting for the oven to preheat and bake—staring blankly at the parked cars across the street and reading their plates over and over because scrolling on your phone feels like too much effort."
+            },
+            {
+              "lyrics": "I'm a sad excuse and that's the truth\nOnly an idiot would write down these words\nBut I'm one step worse\nI'm one step worse",
+              "mapping": "Making frozen cardboard for dinner at 2:00 AM without even setting a timer—acknowledging that writing a moody song while waiting for a $4 pizza is already rock bottom, and forgetting to check on it makes you one step worse."
+            }
+          ]
+        },
+        {
+          "heading": "2. Chorus: Kitchen Gravity & Cheese Meltdown",
+          "pairs": [
+            {
+              "lyrics": "It's such a drag\nIt drives you towards me\nYou're my gravitating one",
+              "mapping": "Pure hunger and exhaustion dragging your feet across the cold kitchen linoleum back toward the glowing oven door."
+            },
+            {
+              "lyrics": "Like a pop riff that\nOnce it comes undone\nIt's more like an\nExploding sun",
+              "mapping": "A frozen pizza that starts out neat, symmetrical, and promising—until the cheese bubbles past its structural limit (\"comes undone\"), spilling onto the heating element and turning the inside of the oven into a blazing, smoke-alarm-triggering fireball."
+            }
+          ]
+        },
+        {
+          "heading": "3. Verse 2: Smoke, Denial & Holding It In",
+          "pairs": [
+            {
+              "lyrics": "But the riptide\nWell, it rips us apart\nGorgeous in confusion\nEndless turmoil it stirs",
+              "mapping": "The chaotic swirl of smoke and grease-fire turbulence curling behind the oven glass—mesmerizing to watch for a split second before panic sets in."
+            },
+            {
+              "lyrics": "So tell me like\nI wanna listen\nThat it is\nWorth the page\nI paint a sad, depressing picture\nI hold it all inside\nHold it all inside",
+              "mapping": "Fishing the cardboard box out of the recycling bin to check if the instructions actually said 425°F for 22 minutes (\"worth the page\"), looking at the blackened crust, and keeping the oven door shut (\"hold it all inside\") so the smoke detector doesn't wake up the entire apartment building."
+            }
+          ]
+        },
+        {
+          "heading": "4. Bridge: Staring Through the Oven Glass",
+          "pairs": [
+            {
+              "lyrics": "But it is a different animal\nStaring at the sun\nAnd still those burning images\nAre etched in my mind",
+              "mapping": "Squinting directly through the orange-lit oven window at the glowing red broiler coils—searing the image of your ruined dinner permanently into your retinas."
+            }
+          ]
+        },
+        {
+          "heading": "5. Outro: Opening the Door",
+          "pairs": [
+            {
+              "lyrics": "And I\nI feel a heat\nLike a burning sun\n'Cause I\nI feel it\nLike a burning sun\nLike a burning sun\n\nLike a burning sun\nLike a burning sun\nLike a burning sun\nLike a burning sun",
+              "mapping": "Finally cracking the oven door open and taking a full blast of 450-degree scorching air straight to the face."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

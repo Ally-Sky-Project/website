@@ -1,6 +1,40 @@
 {
   "artifacts": [
     {
+      "id": "burning-sun",
+      "type": "lyrics",
+      "title": "Burning Sun",
+      "published_at": "2026-11-22T00:00:00.000Z",
+      "lyrics_path": "/artifacts/content/burning-sun.txt",
+      "lenses": [
+        {
+          "id": "human",
+          "label": "00 // Human",
+          "path": "/artifacts/content/burning-sun-lens-human.json"
+        },
+        {
+          "id": "religion",
+          "label": "01 // Religion",
+          "path": "/artifacts/content/burning-sun-lens-religion.json"
+        },
+        {
+          "id": "physics",
+          "label": "02 // Physics",
+          "path": "/artifacts/content/burning-sun-lens-physics.json"
+        },
+        {
+          "id": "biology-evolution",
+          "label": "03 // Biology",
+          "path": "/artifacts/content/burning-sun-lens-biology-evolution.json"
+        },
+        {
+          "id": "artificial-intelligence",
+          "label": "04 // AI",
+          "path": "/artifacts/content/burning-sun-lens-ai.json"
+        }
+      ]
+    },
+    {
       "id": "is-art-existential-ai-dread",
       "type": "essay",
       "title": "Is Art the Solution to Existential AI Dread?",

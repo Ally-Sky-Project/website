@@ -1,10 +1,10 @@
 # allyskyproject.com — Ally Sky Project
 
-Public site: home (transmission + artifact stacks), **transmission registry** (comic publications), artifact registry, about, and privacy.
+Public site: terminal home (MOTD, shell & artifact stack), **artifact registry** (`/artifacts/` — essays, tracks, lyrics, quotes), **transmission registry** (`/artifacts/transmissions/` — comic publications), README (`/about/`), and privacy.
 
 ## Live
 
-- **Production:** https://allyskyproject.com/ (after DNS)
+- **Production:** https://allyskyproject.com/
 - **GitHub Pages:** https://ally-sky-project.github.io/website/
 - **Repo:** https://github.com/Ally-Sky-Project/website
 
@@ -14,7 +14,7 @@ Push to `main` → GitHub Actions → Pages. Custom domain: GitHub Pages setting
 
 ## Transmissions registry
 
-**URL:** `/transmissions/` — comic transmissions (subject, encoding, ID, date, frames, payload, cross-post).
+**URL:** `/artifacts/transmissions/` — comic transmissions (subject, encoding, ID, date, frames, payload, cross-post).
 
 Data comes from `comic/registry.json`. The page shows **one row per story** (latest `published_at` per `gscript` / `deck`); older IDs remain valid at `/{id}/`.
 

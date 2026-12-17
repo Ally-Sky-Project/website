@@ -1,0 +1,224 @@
+.home-terminal {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--line, rgba(142, 202, 232, 0.24));
+  background: var(--panel, #080c11);
+  font-family: var(--mono, "Source Code Pro", ui-monospace, monospace);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.home-terminal__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding: 0.42rem 0.85rem;
+  border-bottom: 1px solid var(--line-dim, rgba(220, 230, 239, 0.13));
+  background: var(--panel-hi, #0d141c);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.home-terminal__title {
+  color: var(--accent, #8ecae8);
+  font-weight: 500;
+}
+
+.home-terminal__meta {
+  color: var(--muted, #6c7f91);
+}
+
+.home-terminal__body {
+  padding: 0.85rem 0.95rem 0.9rem;
+}
+
+.home-terminal__cmd {
+  margin: 0 0 0.3rem;
+  color: var(--muted, #6c7f91);
+}
+
+.home-terminal__sigil {
+  color: var(--term-green, #7ee787);
+  font-weight: 600;
+}
+
+.home-terminal__motd {
+  margin: 0 0 0.9rem;
+  color: var(--ink, #dce6ef);
+  max-width: 48rem;
+}
+
+.home-terminal__tree {
+  list-style: none;
+  margin: 0 0 0.95rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.home-terminal__entry {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(9.5rem, 11.5rem) minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+}
+
+.home-terminal__perm {
+  color: var(--muted, #6c7f91);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.home-terminal__node {
+  color: var(--accent, #8ecae8);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.home-terminal__node--file {
+  color: var(--ink, #dce6ef);
+}
+
+.home-terminal__node:hover {
+  color: var(--void, #050709);
+  background: var(--accent, #8ecae8);
+}
+
+.home-terminal__node:focus-visible {
+  outline: 1px solid var(--accent, #8ecae8);
+  outline-offset: 2px;
+}
+
+.home-terminal__desc {
+  color: var(--muted, #6c7f91);
+  font-size: 0.76rem;
+}
+
+.home-terminal__log {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.home-terminal__log:not(:empty) {
+  margin-bottom: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--line-dim, rgba(220, 230, 239, 0.13));
+}
+
+.home-terminal__log-item {
+  margin: 0;
+}
+
+.home-terminal__log-cmd {
+  color: var(--ink, #dce6ef);
+}
+
+.home-terminal__log-out {
+  margin: 0.15rem 0 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--line-dim, rgba(220, 230, 239, 0.13));
+  color: var(--muted, #6c7f91);
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.home-terminal__log-out a {
+  color: var(--accent, #8ecae8);
+  text-decoration: none;
+}
+
+.home-terminal__log-out a:hover {
+  text-decoration: underline;
+}
+
+.home-terminal__log-err {
+  color: var(--warn, #e09f67);
+}
+
+.home-terminal__prompt-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line-dim, rgba(220, 230, 239, 0.13));
+  cursor: text;
+}
+
+.home-terminal__prompt-label {
+  color: var(--muted, #6c7f91);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.home-terminal__prompt-user {
+  color: var(--term-green, #7ee787);
+}
+
+.home-terminal__prompt-dir {
+  color: var(--accent, #8ecae8);
+}
+
+.home-terminal__input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.home-terminal__input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #dce6ef);
+  caret-color: var(--term-green, #7ee787);
+  font-family: inherit;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+.home-terminal__input::placeholder {
+  color: rgba(108, 127, 145, 0.7);
+}
+
+.home-terminal__cursor {
+  display: inline-block;
+  width: 0.52em;
+  height: 1.05em;
+  background: var(--term-green, #7ee787);
+  margin-left: 0.15rem;
+  flex-shrink: 0;
+  animation: term-cursor-blink 1.1s steps(1) infinite;
+}
+
+.home-terminal__prompt-form:focus-within .home-terminal__cursor {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-terminal__cursor {
+    animation: none;
+  }
+}
+
+@media (max-width: 42rem) {
+  .home-terminal__entry {
+    grid-template-columns: minmax(8rem, auto) minmax(0, 1fr);
+  }
+
+  .home-terminal__perm {
+    display: none;
+  }
+}

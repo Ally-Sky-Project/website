@@ -5,6 +5,7 @@ const TYPE_LABELS = {
   track: "TRACK",
   lyrics: "LYRICS",
   essay: "ESSAY",
+  quote: "QUOTE",
 };
 
 function escapeHtml(s) {
@@ -258,6 +259,53 @@ export function primaryCoverUrl(artifact, variantId) {
  */
 export function artifactTypeLabel(artifact) {
   return TYPE_LABELS[artifact?.type] || String(artifact?.type || "ARTIFACT").toUpperCase();
+}
+
+/**
+ * Prev = newer artifact in sorted registry · Next = older artifact.
+ * @param {object[]} artifacts
+ * @param {string} currentId
+ */
+export function adjacentArtifacts(artifacts, currentId) {
+  const rows = sortArtifacts(artifacts || []);
+  const idx = rows.findIndex(
+    (a) => a.id === currentId || a.id?.toLowerCase() === currentId?.toLowerCase(),
+  );
+  if (idx === -1) return { prev: null, next: null };
+  return {
+    prev: idx > 0 ? rows[idx - 1] : null,
+    next: idx < rows.length - 1 ? rows[idx + 1] : null,
+  };
+}
+
+/**
+ * @param {{ prev: object | null, next: object | null }} adj
+ */
+function artifactNavHtml(adj) {
+  if (!adj.prev && !adj.next) return "";
+
+  const prevBtn = adj.prev
+    ? `<a class="artifact-nav__btn" href="${escapeHtml(hrefForArtifact(adj.prev))}" rel="prev" aria-label="Previous artifact: ${escapeHtml(adj.prev.title || adj.prev.id)}">← Prev</a>`
+    : `<span class="artifact-nav__btn is-disabled" aria-disabled="true">← Prev</span>`;
+  const nextBtn = adj.next
+    ? `<a class="artifact-nav__btn" href="${escapeHtml(hrefForArtifact(adj.next))}" rel="next" aria-label="Next artifact: ${escapeHtml(adj.next.title || adj.next.id)}">Next →</a>`
+    : `<span class="artifact-nav__btn is-disabled" aria-disabled="true">Next →</span>`;
+
+  const hint = [];
+  if (adj.prev) hint.push(escapeHtml(adj.prev.title || adj.prev.id));
+  if (adj.next) hint.push(escapeHtml(adj.next.title || adj.next.id));
+  const sub =
+    hint.length === 2
+      ? `<span class="artifact-nav__hint">${hint[0]} · ${hint[1]}</span>`
+      : hint.length === 1
+        ? `<span class="artifact-nav__hint">${hint[0]}</span>`
+        : "";
+
+  return `<nav class="artifact-nav" aria-label="Other artifacts">
+    ${prevBtn}
+    ${sub}
+    ${nextBtn}
+  </nav>`;
 }
 
 /**
@@ -569,15 +617,71 @@ function artifactLensHtml(data, lensDef, opts = {}) {
 /**
  * @param {string} raw
  */
+function applyMarkdownLinks(escapedText) {
+  let out = escapedText.replace(
+    /\[([^\]]+)\]\[(\d+)\]/g,
+    (
+      _,
+      label,
+      n,
+    ) =>
+      `<a href="#ref-${n}" class="about-ref">${label}<sup class="about-ref__mark">${n}</sup></a>`,
+  );
+  out = out.replace(/\(\[(\d+)\]\)/g, '(<a href="#ref-$1" class="about-ref about-ref--cite"><sup class="about-ref__mark">$1</sup></a>)');
+  out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+    const href = String(url).trim();
+    if (!/^https?:\/\//i.test(href)) return `[${label}](${url})`;
+    return `<a href="${escapeHtml(href)}" rel="noopener noreferrer">${label}</a>`;
+  });
+  return out;
+}
+
 function inlineProseHtml(raw) {
   const parts = String(raw).split(/\*\*(.+?)\*\*/g);
   let out = "";
   for (let i = 0; i < parts.length; i++) {
     const chunk = escapeHtml(parts[i]);
     if (i % 2 === 1) out += `<strong>${chunk}</strong>`;
-    else out += chunk;
+    else out += applyMarkdownLinks(chunk);
   }
   return out;
+}
+
+function isAttributionLine(text) {
+  return /^[—–-]\s/.test(String(text || "").trim());
+}
+
+function blockquoteHtmlFromBlock(trimmed) {
+  const lines = trimmed.split("\n");
+  if (!lines.every((line) => line.trim() === "" || line.startsWith(">"))) {
+    return null;
+  }
+  const inner = lines
+    .map((line) => line.replace(/^>\s?/, "").trim())
+    .filter((line) => line && !isAttributionLine(line))
+    .join(" ");
+  if (!inner) return null;
+  return `<blockquote class="about-page__pullquote"><p>${inlineProseHtml(inner)}</p></blockquote>`;
+}
+
+function attributionHtmlFromBlock(trimmed) {
+  const para = trimmed.replace(/\n+/g, " ").trim();
+  if (!isAttributionLine(para)) return null;
+  return `<p class="about-page__attribution">${inlineProseHtml(para)}</p>`;
+}
+
+function referencesListHtml(trimmed) {
+  const lines = trimmed
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (!lines.length || !lines.every((line) => /^\d+\.\s/.test(line))) return null;
+  const items = lines.map((line) => {
+    const n = line.match(/^(\d+)\./)?.[1] || "";
+    const body = line.replace(/^\d+\.\s/, "");
+    return `<li id="ref-${escapeHtml(n)}">${inlineProseHtml(body)}</li>`;
+  });
+  return `<ol class="about-page__references">${items.join("")}</ol>`;
 }
 
 /**
@@ -605,8 +709,17 @@ function proseHtmlFromText(raw, aboutStyle = false) {
       const trimmed = block.trim();
       if (!trimmed) return "";
       if (trimmed.startsWith("## ")) {
-        return `<h2>${escapeHtml(trimmed.slice(3))}</h2>`;
+        const title = trimmed.slice(3).trim();
+        const id =
+          title.toLowerCase() === "references" ? ' id="references"' : "";
+        return `<h2${id}>${escapeHtml(title)}</h2>`;
       }
+      const quote = blockquoteHtmlFromBlock(trimmed);
+      if (quote) return quote;
+      const refs = referencesListHtml(trimmed);
+      if (refs) return refs;
+      const attribution = attributionHtmlFromBlock(trimmed);
+      if (attribution) return attribution;
       const para = trimmed.replace(/\n+/g, " ");
       if (aboutStyle) {
         const lead = firstPara ? ` class="about-page__lead"` : "";
@@ -755,7 +868,7 @@ export async function mountArtifactDetail(app, artifactId, opts = {}) {
       })
     : "";
 
-  const isEssay = artifact.type === "essay";
+  const isEssay = artifact.type === "essay" || artifact.type === "quote";
   let body = await loadArtifactBody(artifact, active);
   if (!isEssay) {
     body = body.replace(/^[^\n]*Official lyrics[^\n]*\n/i, "").trim();
@@ -768,7 +881,7 @@ export async function mountArtifactDetail(app, artifactId, opts = {}) {
   }
 
   let bodyHtml = isEssay
-    ? `<div class="about-page artifact-essay"><article aria-label="Essay">${proseHtmlFromText(body, true) || "<p>—</p>"}</article>${essayAiDisclosureHtml(artifact.ai_disclosure)}</div>`
+    ? `<div class="about-page artifact-essay about-page--prose"><article aria-label="Essay">${proseHtmlFromText(body, true) || "<p>—</p>"}</article>${essayAiDisclosureHtml(artifact.ai_disclosure)}</div>`
     : `<pre class="artifact-lyrics transmission no-glitch" aria-label="Lyrics">${escapeHtml(body || "—")}</pre>`;
 
   if (!isEssay && view === "lens" && lenses.length) {
@@ -784,12 +897,14 @@ export async function mountArtifactDetail(app, artifactId, opts = {}) {
   const metaVariant = hasVariants ? active : null;
   const essayHeaderClass = isEssay ? " artifact-detail__header--essay" : "";
   const titleClass = isEssay ? "about-page__title" : "";
+  const navHtml = artifactNavHtml(adjacentArtifacts(registry.artifacts || [], artifact.id));
 
   app.innerHTML = `
     ${coverHtml}
     <header class="artifact-detail__header${essayHeaderClass}">
       <p class="artifact-detail__type">${escapeHtml(artifactTypeLabel(artifact))}</p>
       <h1 class="${titleClass}">${escapeHtml(artifact.title || "Untitled")}</h1>
+      ${navHtml}
       <p class="artifact-detail__meta">${artifactListingMetaHtml(artifact, metaVariant)}</p>
       ${relatedTransmissionHtml(artifact)}
       ${tabs}

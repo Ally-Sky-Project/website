@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta name="description" content="A thought" />
+    <title>A thought · Ally Sky Project</title>
+    <link rel="canonical" href="https://allyskyproject.com/artifacts/compute-and-you-shall-receive/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Code+Pro:ital,wght@0,500;0,800;1,800&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/beacon.css" />
+    <link rel="stylesheet" href="/css/wordmark.css" />
+    <link rel="stylesheet" href="/css/site-nav.css" />
+    <link rel="stylesheet" href="/css/site-footer.css" />
+    <link rel="stylesheet" href="/css/about.css" />
+    <link rel="stylesheet" href="/css/artifacts.css" />
+  </head>
+  <body>
+    <div class="beacon beacon--home reader-beacon">
+      <div id="site-nav"></div>
+      <div class="artifact-layout">
+        <div id="app" class="artifact-reader-content">
+          <header class="artifact-detail__header artifact-detail__header--essay">
+            <p class="artifact-detail__type">QUOTE</p>
+            <h1 class="about-page__title">A thought</h1>
+            <nav class="artifact-nav" aria-label="Other artifacts">
+            <span class="artifact-nav__btn is-disabled" aria-disabled="true">← Prev</span>
+            <span class="artifact-nav__hint">Abstraction or Obstruction?</span>
+            <a class="artifact-nav__btn" href="/artifacts/abstraction-or-obstruction/" rel="next" aria-label="Next artifact: Abstraction or Obstruction?">Next →</a>
+          </nav>
+            <p class="artifact-detail__meta">Listed <code>2026-12-16</code></p>
+          </header>
+          <div class="about-page artifact-essay about-page--prose artifact-quote">
+            <article aria-label="Quote"><blockquote class="about-page__pullquote"><p>Compute, and you shall receive.</p></blockquote>
+<p class="about-page__attribution">— Ally Sky</p></article>
+            
+          </div>
+          <p class="artifact-detail__back"><a href="/artifacts/">← Artifacts</a> · <a href="/">Home</a></p>
+        </div>
+      </div>
+      <div id="site-footer"></div>
+    </div>
+    <script type="module">
+      import { mountSiteNav } from "/js/site-nav.js";
+      import { mountSiteFooter } from "/js/site-footer.js";
+
+      mountSiteNav(document.getElementById("site-nav"), "artifacts");
+      mountSiteFooter(document.getElementById("site-footer"), { minimal: true });
+    </script>
+  </body>
+</html>

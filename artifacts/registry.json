@@ -1,6 +1,20 @@
 {
   "artifacts": [
     {
+      "id": "compute-and-you-shall-receive",
+      "type": "quote",
+      "title": "A thought",
+      "published_at": "2026-12-16T12:00:00.000Z",
+      "body_path": "/artifacts/content/compute-and-you-shall-receive.txt"
+    },
+    {
+      "id": "abstraction-or-obstruction",
+      "type": "essay",
+      "title": "Abstraction or Obstruction?",
+      "published_at": "2026-12-16T00:00:00.000Z",
+      "body_path": "/artifacts/content/abstraction-or-obstruction.txt"
+    },
+    {
       "id": "burning-sun",
       "type": "lyrics",
       "title": "Burning Sun",

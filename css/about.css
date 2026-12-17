@@ -8,7 +8,8 @@
 
 .about-layout--single {
   grid-template-columns: 1fr;
-  max-width: var(--site-prose-max, 35rem);
+  max-width: var(--essay-prose-max, 30rem);
+  margin-inline: auto;
 }
 
 .about-page {
@@ -122,6 +123,11 @@
   letter-spacing: 0.04em;
 }
 
+.about-page__title::before {
+  content: "> ";
+  color: var(--term-green, #7ee787);
+}
+
 .about-page__listed {
   margin: 0 0 1.25rem;
   font-family: var(--mono, "Source Code Pro", ui-monospace, monospace);
@@ -211,6 +217,112 @@
   line-height: 1.65;
 }
 
+/* Artifact essays: narrow column, 11pt reader prose */
+.about-page--prose {
+  --essay-prose-max: 30rem;
+  max-width: var(--essay-prose-max);
+  margin-inline: auto;
+  font-family: var(--display, "Inter", system-ui, sans-serif);
+}
+
+.about-page--prose p,
+.about-page--prose .about-page__lead {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+  font-size: 11pt;
+  line-height: 1.72;
+  color: rgba(232, 238, 244, 0.93);
+}
+
+.about-page--prose section > p,
+.about-page--prose section > ul {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: none;
+}
+
+.about-page--prose section.about-news > ul > li {
+  font-size: 10.5pt;
+  line-height: 1.6;
+  color: rgba(232, 238, 244, 0.88);
+}
+
+.about-page--prose .about-page__lead {
+  margin-bottom: 1.5rem;
+}
+
+.about-page--prose h2 {
+  margin-top: 1.75rem;
+  font-size: 0.78rem;
+}
+
+.about-page--prose .about-page__pullquote {
+  margin: 1.75rem 0;
+  padding: 0 0 0 1rem;
+  border-left: 2px solid rgba(142, 202, 232, 0.35);
+  color: rgba(232, 238, 244, 0.88);
+  font-size: 10.5pt;
+  line-height: 1.68;
+  font-style: italic;
+}
+
+.about-page--prose .about-page__pullquote p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.about-page--prose.artifact-quote .about-page__pullquote {
+  margin: 1.5rem 0 0.85rem;
+  font-size: 13pt;
+  line-height: 1.55;
+  color: var(--ink, #dce6ef);
+  border-left-color: var(--accent, #8ecae8);
+}
+
+.about-page--prose .about-page__attribution {
+  margin: 0.65rem 0 1.75rem;
+  font-size: 10pt;
+  line-height: 1.55;
+  color: var(--muted, #7a8a9a);
+  font-style: normal;
+}
+
+.about-page--prose .about-page__references {
+  margin: 0 0 1rem;
+  padding-left: 1.35rem;
+  font-size: 10pt;
+  line-height: 1.55;
+  color: rgba(232, 238, 244, 0.88);
+}
+
+.about-page--prose .about-page__references li[id] {
+  scroll-margin-top: 5rem;
+}
+
+.about-page--prose .about-page__references a {
+  word-break: break-word;
+}
+
+.about-page--prose .about-ref__mark {
+  margin-left: 0.12em;
+  font-size: 0.72em;
+  font-variant-position: super;
+  line-height: 0;
+  color: var(--accent-dim, #5a9ab8);
+  text-decoration: none;
+}
+
+.about-page--prose .about-ref {
+  text-decoration: none;
+}
+
+.about-page--prose .about-ref:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .about-page a {
   color: var(--accent-dim, #5a9ab8);
   text-decoration: underline;
@@ -228,8 +340,8 @@
 .about-spoilers {
   margin: 0 0 1.75rem;
   margin-left: var(--about-indent);
-  border: 1px solid rgba(232, 238, 244, 0.12);
-  background: rgba(12, 16, 24, 0.45);
+  border: 1px solid var(--line-dim, rgba(220, 230, 239, 0.13));
+  background: var(--panel, #080c11);
 }
 
 .about-spoilers__summary {
@@ -322,9 +434,9 @@
   margin: 2.25rem 0 0;
   margin-left: var(--about-indent);
   padding: 1rem 1.15rem 1.1rem;
-  border: 1px solid rgba(90, 154, 184, 0.28);
-  background: rgba(6, 10, 18, 0.85);
-  box-shadow: inset 0 0 0 1px rgba(142, 202, 232, 0.06);
+  border: 1px solid var(--line, rgba(142, 202, 232, 0.24));
+  background: var(--panel, #080c11);
+  box-shadow: none;
 }
 
 .about-page .about-disclosure h2 {

@@ -111,15 +111,15 @@ export async function mountTransmissionStack(root, opts = {}) {
 
   root.innerHTML = `
     <header class="transmission-stack__header">
-      <h2 class="transmission-stack__label">Transmission stack</h2>
+      <h2 class="transmission-stack__label"><span class="stack-pane__tag">[01]</span> ./transmissions</h2>
       <p class="transmission-stack__footer">
-        <a class="transmission-stack__registry" href="/transmissions/">View registry →</a>
+        <a class="transmission-stack__registry" href="/artifacts/transmissions/">[registry →]</a>
       </p>
     </header>
     <div class="transmission-stack__scroller">
-      <button type="button" class="transmission-stack__scroll transmission-stack__scroll--prev" aria-label="Scroll transmissions left" hidden>←</button>
+      <button type="button" class="transmission-stack__scroll transmission-stack__scroll--prev" aria-label="Scroll transmissions left" hidden>&lt;</button>
       <ol class="transmission-stack__list">${items}</ol>
-      <button type="button" class="transmission-stack__scroll transmission-stack__scroll--next" aria-label="Scroll transmissions right" hidden>→</button>
+      <button type="button" class="transmission-stack__scroll transmission-stack__scroll--next" aria-label="Scroll transmissions right" hidden>&gt;</button>
     </div>`;
   root.hidden = false;
   initStackScroller(root);

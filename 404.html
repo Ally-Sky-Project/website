@@ -40,6 +40,10 @@
             });
           return;
         }
+        if (path === "transmissions") {
+          location.replace("/artifacts/transmissions/");
+          return;
+        }
         var artifact404 = path.match(/^artifacts\/([a-z0-9-]+)$/i);
         if (artifact404) {
           var canonical = "/artifacts/" + artifact404[1] + "/";

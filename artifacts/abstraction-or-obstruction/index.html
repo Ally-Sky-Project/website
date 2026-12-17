@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta name="description" content="Abstraction or Obstruction?" />
+    <title>Abstraction or Obstruction? · Ally Sky Project</title>
+    <link rel="canonical" href="https://allyskyproject.com/artifacts/abstraction-or-obstruction/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Code+Pro:ital,wght@0,500;0,800;1,800&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/beacon.css" />
+    <link rel="stylesheet" href="/css/wordmark.css" />
+    <link rel="stylesheet" href="/css/site-nav.css" />
+    <link rel="stylesheet" href="/css/site-footer.css" />
+    <link rel="stylesheet" href="/css/about.css" />
+    <link rel="stylesheet" href="/css/artifacts.css" />
+  </head>
+  <body>
+    <div class="beacon beacon--home reader-beacon">
+      <div id="site-nav"></div>
+      <div class="artifact-layout">
+        <div id="app" class="artifact-reader-content">
+          <header class="artifact-detail__header artifact-detail__header--essay">
+            <p class="artifact-detail__type">ESSAY</p>
+            <h1 class="about-page__title">Abstraction or Obstruction?</h1>
+            <nav class="artifact-nav" aria-label="Other artifacts">
+            <a class="artifact-nav__btn" href="/artifacts/compute-and-you-shall-receive/" rel="prev" aria-label="Previous artifact: A thought">← Prev</a>
+            <span class="artifact-nav__hint">A thought · Burning Sun</span>
+            <a class="artifact-nav__btn" href="/artifacts/burning-sun/" rel="next" aria-label="Next artifact: Burning Sun">Next →</a>
+          </nav>
+            <p class="artifact-detail__meta">Listed <code>2026-12-16</code></p>
+          </header>
+          <div class="about-page artifact-essay about-page--prose">
+            <article aria-label="Essay"><p class="about-page__lead">We built a comfortable environment around computation. A Douglas Adams quote comes to mind (paraphrased): a puddle wakes up and exclaims, 'Wow, I perfectly fit this hole, so it was meant for me'—until the sun evaporates it (full quote below). We could have become the puddle and think we fit because we have built the abstractions that make us feel at home. That's about to change and AI will evaporate our abstractions just like the sun.</p>
+<p>A prime example of the crux of the matter is the compiler. Machine code is challenging for us to write, so what do we do? We invent abstractions. The lowest level of the stack is the instructions that talk directly to the silicon. That's machine code. Machine code is binary. It's unreadable for us. Rather than writing machine code directly, we write the instructions in an abstraction: assembly language. Assembly language is human readable and can be converted into machine code. Great! We have a bridge between the human and machine! But few people enjoy writing assembly code, and it turned out that few people are actually good at it. It's error prone. It's tedious and it's extremely challenging to get good performance in the end.</p>
+<p>So what did we do? We invented compilers. We piled all of our knowledge into yet another abstraction layer. At first, it was a risky bet. Surely, we are going to sacrifice control and performance if we construct an abstraction layer for assembly? But it turned out to be a bet that paid off. Because it became easier to write computer programs and debug them too. They were also more readable. And guess what? Most people wrote faster code that compiled to machine code than if they had written it in assembly. So, peak to-the-metal performance via assembly became a niche for a select few experts. But still very few people could write programs in the early programming languages like FORTRAN and COBOL. And those languages were niche - designed for Scientific Computing and Finance.</p>
+<p>Guess what we did? We built more programming languages and compilers. The same year man landed on the moon, the B programming language emerged. Then the pioneers of B used B to build C. Then C++ and Python, etc. These new programming languages were yet another level of abstractions piling up on top of the bedrock of C.</p>
+<p>So any language you write in today whether it is B, C, C#, C++, D, etc were languages meant to make humans more productive. But we did not stop there with our abstractions. No, we built even more of them. We came up with object-oriented programming so that we could create abstractions from abstractions. Then we built frameworks on top of it all to power the first wave of AI. And those frameworks are built on layers of abstraction: Python, C, C++, and CUDA.</p>
+<p>Why do we build abstractions like this? There's a fundamental limitation that explains why we do this. We only have ~20 W of processing power. That's all our brain expends. It is remarkably energy efficient given what it can do.</p>
+<p>Look around you, the world we live in came together through a network of ~20 W brains over years and years. Our current combined human computing power draw is at 160 GW. All data centers globally are currently <a href="#ref-1" class="about-ref">130 GW<sup class="about-ref__mark" aria-hidden="true">1</sup></a> with 290 GW forecasted by 2030. As impressive as the human brain is at solving complex problems, we don't fuse our brains together to solve a single problem, but the machines can.</p>
+<p>If you think about it, we built a system for humans to talk to machines due to human limitations. Today, we are realizing that AI is incredibly powerful and useful. It understands and can write in all our layers of abstractions faster and more accurately than we ever could. And that's just the beginning.</p>
+<p>I'm placing my bets that we will recognize that all the abstractions that we built for humans to reason about concepts and be productive are just obstructions for machines. If my thesis is right, then what survives?</p>
+<p>What survives is the first principles that have stood the test of time. Computer programs operate under two principles: 1. given an input X, it produces an expected output Y and it's possible to mathematically verify that's the case by some means. 2. It produces the answer in a finite time. That's formal verification, but we hit a wall because of the Halting Problem that Alan Turing proved is impossible to solve. We have to settle for a compromise: a rich test suite, and property-based tests.</p>
+<p>Principle 1 establishes that the result is correct. If not, it is not meaningful or useful to us. 2. Opens the door for optimization. You decide the optimization target, do you want to minimize the time to produce the output, or the throughput of multiple outputs, or the energy expenditure of producing the output?</p>
+<p>One could also argue that it should be possible to construct the computer program itself in a finite time that could also be optimized for (Principle 3).</p>
+<p>Let us pause for a moment. If that's all we care about then aren't most of the abstractions that we built over the years obstructions for the machine in the sense that it interferes with its ability to deliver Principles 1 - 3? Why not let the machines build the abstractions that they want to meet the constraints that we desire? My bet is that you will not get C, C++, Python, pytorch frameworks if you do so. We will get something entirely alien that's meant directly for the silicon, not the 20 W brain.</p>
+<blockquote class="about-page__pullquote"><p>“This is rather as if you imagine a puddle waking up one morning and thinking, ‘This is an interesting world I find myself in — an interesting hole I find myself in — fits me rather neatly, doesn’t it? In fact it fits me staggeringly well, must have been made to have me in it!’ This is such a powerful idea that as the sun rises in the sky and the air heats up and as, gradually, the puddle gets smaller and smaller, frantically hanging on to the notion that everything’s going to be alright, because this world was meant to have him in it, was built to have him in it; so the moment he disappears catches him rather by surprise. I think this may be something we need to be on the watch out for.”</p></blockquote>
+<p class="about-page__attribution">— Douglas Adams, from his 1998 speech at Digital Biota 2 (later published in <a href="https://en.wikipedia.org/wiki/The_Salmon_of_Doubt" rel="noopener noreferrer">The Salmon of Doubt</a> (<a href="#ref-2" class="about-ref about-ref--cite"><sup class="about-ref__mark">2</sup></a>)).</p>
+<h2 id="references">References</h2>
+<ol class="about-page__references"><li id="ref-1"><a href="https://presenc.ai/research/data-center-power-demand-gw-tracker-2026" rel="noopener noreferrer">Presenc.ai — Data center power demand (GW) tracker, 2026.</a></li><li id="ref-2"><a href="https://en.wikipedia.org/wiki/The_Salmon_of_Doubt" rel="noopener noreferrer">The Salmon of Doubt</a> (Macmillan, 2002) — Douglas Adams; includes his Digital Biota 2 keynote (Cambridge, 1998).</li></ol></article>
+            
+          </div>
+          <p class="artifact-detail__back"><a href="/artifacts/">← Artifacts</a> · <a href="/">Home</a></p>
+        </div>
+      </div>
+      <div id="site-footer"></div>
+    </div>
+    <script type="module">
+      import { mountSiteNav } from "/js/site-nav.js";
+      import { mountSiteFooter } from "/js/site-footer.js";
+
+      mountSiteNav(document.getElementById("site-nav"), "artifacts");
+      mountSiteFooter(document.getElementById("site-footer"), { minimal: true });
+    </script>
+  </body>
+</html>

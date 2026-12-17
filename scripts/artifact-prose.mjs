@@ -7,15 +7,67 @@ export function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
+function applyMarkdownLinks(escapedText) {
+  let out = escapedText.replace(
+    /\[([^\]]+)\]\[(\d+)\]/g,
+  (_, label, n) =>
+    `<a href="#ref-${n}" class="about-ref">${label}<sup class="about-ref__mark" aria-hidden="true">${n}</sup></a>`,
+  );
+  out = out.replace(/\(\[(\d+)\]\)/g, '(<a href="#ref-$1" class="about-ref about-ref--cite"><sup class="about-ref__mark">$1</sup></a>)');
+  out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+    const href = String(url).trim();
+    if (!/^https?:\/\//i.test(href)) return `[${label}](${url})`;
+    return `<a href="${escapeHtml(href)}" rel="noopener noreferrer">${label}</a>`;
+  });
+  return out;
+}
+
 function inlineProseHtml(raw) {
   const parts = String(raw).split(/\*\*(.+?)\*\*/g);
   let out = "";
   for (let i = 0; i < parts.length; i++) {
     const chunk = escapeHtml(parts[i]);
     if (i % 2 === 1) out += `<strong>${chunk}</strong>`;
-    else out += chunk;
+    else out += applyMarkdownLinks(chunk);
   }
   return out;
+}
+
+function isAttributionLine(text) {
+  return /^[—–-]\s/.test(String(text || "").trim());
+}
+
+function blockquoteHtmlFromBlock(trimmed) {
+  const lines = trimmed.split("\n");
+  if (!lines.every((line) => line.trim() === "" || line.startsWith(">"))) {
+    return null;
+  }
+  const inner = lines
+    .map((line) => line.replace(/^>\s?/, "").trim())
+    .filter((line) => line && !isAttributionLine(line))
+    .join(" ");
+  if (!inner) return null;
+  return `<blockquote class="about-page__pullquote"><p>${inlineProseHtml(inner)}</p></blockquote>`;
+}
+
+function attributionHtmlFromBlock(trimmed) {
+  const para = trimmed.replace(/\n+/g, " ").trim();
+  if (!isAttributionLine(para)) return null;
+  return `<p class="about-page__attribution">${inlineProseHtml(para)}</p>`;
+}
+
+function referencesListHtml(trimmed) {
+  const lines = trimmed
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (!lines.length || !lines.every((line) => /^\d+\.\s/.test(line))) return null;
+  const items = lines.map((line) => {
+    const n = line.match(/^(\d+)\./)?.[1] || "";
+    const body = line.replace(/^\d+\.\s/, "");
+    return `<li id="ref-${escapeHtml(n)}">${inlineProseHtml(body)}</li>`;
+  });
+  return `<ol class="about-page__references">${items.join("")}</ol>`;
 }
 
 export function essayAiDisclosureHtml(text) {
@@ -37,8 +89,17 @@ export function proseHtmlFromText(raw, aboutStyle = false) {
       const trimmed = block.trim();
       if (!trimmed) return "";
       if (trimmed.startsWith("## ")) {
-        return `<h2>${escapeHtml(trimmed.slice(3))}</h2>`;
+        const title = trimmed.slice(3).trim();
+        const id =
+          title.toLowerCase() === "references" ? ' id="references"' : "";
+        return `<h2${id}>${escapeHtml(title)}</h2>`;
       }
+      const quote = blockquoteHtmlFromBlock(trimmed);
+      if (quote) return quote;
+      const refs = referencesListHtml(trimmed);
+      if (refs) return refs;
+      const attribution = attributionHtmlFromBlock(trimmed);
+      if (attribution) return attribution;
       const para = trimmed.replace(/\n+/g, " ");
       if (aboutStyle) {
         const lead = firstPara ? ` class="about-page__lead"` : "";

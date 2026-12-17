@@ -16,7 +16,7 @@ const REGISTRY_PATH = path.join(ROOT, "comic/registry.json");
 
 const SITE_URL = (process.env.SITE_URL || "https://allyskyproject.com").replace(/\/$/, "");
 const FEED_TITLE = "Ally Sky Project Transmissions";
-const FEED_ID = `${SITE_URL}/transmissions/`;
+const FEED_ID = `${SITE_URL}/artifacts/transmissions/`;
 
 function escapeXml(s) {
   return String(s)

@@ -50,7 +50,7 @@ function stackItemHtml(a, variant, i) {
  * @param {{ limit?: number }} [opts]
  */
 export async function mountArtifactStack(root, opts = {}) {
-  const limit = opts.limit ?? 5;
+  const limit = opts.limit ?? 20;
   if (!root) return;
 
   let registry;
@@ -73,11 +73,49 @@ export async function mountArtifactStack(root, opts = {}) {
 
   root.innerHTML = `
     <header class="artifact-stack__header">
-      <h2 class="artifact-stack__label">Artifacts</h2>
+      <h2 class="artifact-stack__label"><span class="stack-pane__tag">[01]</span> ./artifacts</h2>
       <p class="artifact-stack__footer">
-        <a class="artifact-stack__registry" href="/artifacts/">View registry →</a>
+        <a class="artifact-stack__registry" href="/artifacts/">[registry →]</a>
       </p>
     </header>
-    <ol class="artifact-stack__list">${items}</ol>`;
+    <div class="artifact-stack__scroller">
+      <button type="button" class="artifact-stack__scroll artifact-stack__scroll--prev" aria-label="Scroll artifacts left" hidden>&lt;</button>
+      <ol class="artifact-stack__list">${items}</ol>
+      <button type="button" class="artifact-stack__scroll artifact-stack__scroll--next" aria-label="Scroll artifacts right" hidden>&gt;</button>
+    </div>`;
   root.hidden = false;
+  initArtifactScroller(root);
+}
+
+/**
+ * @param {HTMLElement} root
+ */
+function initArtifactScroller(root) {
+  const list = root.querySelector(".artifact-stack__list");
+  const btnPrev = root.querySelector(".artifact-stack__scroll--prev");
+  const btnNext = root.querySelector(".artifact-stack__scroll--next");
+  if (!list || !btnPrev || !btnNext) return;
+
+  function scrollStep(dir) {
+    const item = list.querySelector(".artifact-stack__item");
+    const gap = parseFloat(getComputedStyle(list).columnGap || getComputedStyle(list).gap) || 12;
+    const step = (item?.getBoundingClientRect().width || 240) + gap;
+    list.scrollBy({ left: dir * step, behavior: "smooth" });
+  }
+
+  function updateButtons() {
+    const maxScroll = list.scrollWidth - list.clientWidth;
+    const show = maxScroll > 4;
+    btnPrev.hidden = !show;
+    btnNext.hidden = !show;
+    if (!show) return;
+    btnPrev.disabled = list.scrollLeft <= 2;
+    btnNext.disabled = list.scrollLeft >= maxScroll - 2;
+  }
+
+  btnPrev.addEventListener("click", () => scrollStep(-1));
+  btnNext.addEventListener("click", () => scrollStep(1));
+  list.addEventListener("scroll", updateButtons, { passive: true });
+  window.addEventListener("resize", updateButtons);
+  updateButtons();
 }

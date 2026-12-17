@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Ally Sky Project Transmissions</title>
-  <link href="https://allyskyproject.com/transmissions/" rel="alternate" type="text/html"/>
+  <link href="https://allyskyproject.com/artifacts/transmissions/" rel="alternate" type="text/html"/>
   <link href="https://allyskyproject.com/feed.xml" rel="self" type="application/atom+xml"/>
-  <id>https://allyskyproject.com/transmissions/</id>
+  <id>https://allyskyproject.com/artifacts/transmissions/</id>
   <updated>2026-11-01T18:49:40.084Z</updated>
   <subtitle>New Ally Sky Project transmissions (one entry per story, latest publication ID).</subtitle>
   <author>

@@ -19,6 +19,11 @@ h1 {
   color: var(--accent);
 }
 
+h1::before {
+  content: "> ";
+  color: var(--term-green, #7ee787);
+}
+
 .meta {
   color: var(--muted);
   font-size: 0.85rem;
@@ -112,17 +117,18 @@ pre.transmission {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
-  background: transparent;
-  border: 1px solid rgba(232, 238, 244, 0.15);
+  background: var(--panel, #080c11);
+  border: 1px solid var(--line-dim, rgba(220, 230, 239, 0.13));
   padding: 0.35rem 0.65rem;
   cursor: pointer;
 }
 
 .reader-frames__tab.is-active,
 .reader-frames__tab[aria-selected="true"] {
-  color: var(--ink);
-  border-color: rgba(142, 202, 232, 0.45);
-  background: rgba(142, 202, 232, 0.1);
+  color: var(--void, #050709);
+  border-color: var(--accent);
+  background: var(--accent);
+  font-weight: 600;
 }
 
 .reader-frames__tab:focus-visible {

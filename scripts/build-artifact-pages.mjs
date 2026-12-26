@@ -67,16 +67,118 @@ function artifactNavHtml(sorted, currentId) {
           </nav>`;
 }
 
+function essayVersionTabsHtml(versions, defaultId) {
+  if (!Array.isArray(versions) || versions.length < 2) return "";
+  const tabs = versions
+    .map((v) => {
+      const active = v.id === defaultId;
+      const tabId = `essay-tab-${v.id}`;
+      const panelId = `essay-version-${v.id}`;
+      return `<a id="${escapeHtml(tabId)}" class="artifact-tabs__tab${active ? " is-active" : ""}" role="tab" aria-selected="${active ? "true" : "false"}" aria-controls="${escapeHtml(panelId)}" data-version-tab="${escapeHtml(v.id)}" href="?version=${encodeURIComponent(v.id)}">${escapeHtml(v.label || v.id)}</a>`;
+    })
+    .join("\n              ");
+  return `<div class="artifact-tabs artifact-tabs--essay-versions" role="tablist" aria-label="Essay versions">
+              ${tabs}
+            </div>`;
+}
+
+function essayVersionPanelsHtml(versions, defaultId, ariaLabel, fallbackDisclosure) {
+  return versions
+    .map((v) => {
+      const active = v.id === defaultId;
+      const bodyText = readBody(v.body_path);
+      const article = proseHtmlFromText(bodyText, true) || "<p>—</p>";
+      const disclosure = essayAiDisclosureHtml(v.ai_disclosure ?? fallbackDisclosure);
+      const noteHtml = v.note
+        ? `<p class="artifact-version-note">${escapeHtml(v.note)}</p>`
+        : "";
+      const tabId = `essay-tab-${v.id}`;
+      const panelId = `essay-version-${v.id}`;
+      const hiddenAttr = active ? "" : " hidden";
+      return `<section id="${escapeHtml(panelId)}" class="artifact-version-panel" role="tabpanel" aria-labelledby="${escapeHtml(tabId)}" data-version-panel="${escapeHtml(v.id)}"${hiddenAttr}>
+            ${noteHtml}
+            <article aria-label="${escapeHtml(`${ariaLabel} (${v.label || v.id})`)}">${article}</article>
+            ${disclosure}
+          </section>`;
+    })
+    .join("\n          ");
+}
+
+function essayVersionScriptHtml(versions, title, defaultId) {
+  if (!Array.isArray(versions) || versions.length < 2) return "";
+  const versionMeta = JSON.stringify(
+    versions.map((v) => ({ id: v.id, label: v.label || v.id })),
+  );
+  const safeTitle = JSON.stringify(title);
+  const safeDefaultId = JSON.stringify(defaultId || versions[0].id);
+  return `
+      const versions = ${versionMeta};
+      const defaultVersionId = ${safeDefaultId};
+      const baseTitle = ${safeTitle};
+      const tabs = Array.from(document.querySelectorAll("[data-version-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-version-panel]"));
+
+      function activateVersion(id, { updateUrl = false } = {}) {
+        const target = versions.find((v) => v.id === id) || versions.find((v) => v.id === defaultVersionId) || versions[0];
+        if (!target) return;
+        for (const tab of tabs) {
+          const isActive = tab.dataset.versionTab === target.id;
+          tab.classList.toggle("is-active", isActive);
+          tab.setAttribute("aria-selected", isActive ? "true" : "false");
+          tab.tabIndex = isActive ? 0 : -1;
+        }
+        for (const panel of panels) {
+          panel.hidden = panel.dataset.versionPanel !== target.id;
+        }
+        document.title = \`\${baseTitle} · \${target.label} · Ally Sky Project\`;
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("version", target.id);
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        }
+      }
+
+      const initialParam = new URLSearchParams(window.location.search).get("version");
+      activateVersion(initialParam || defaultVersionId);
+
+      for (const tab of tabs) {
+        tab.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          activateVersion(tab.dataset.versionTab, { updateUrl: true });
+        });
+        tab.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          const idx = tabs.indexOf(tab);
+          const dir = e.key === "ArrowRight" ? 1 : -1;
+          const next = tabs[(idx + dir + tabs.length) % tabs.length];
+          if (next) {
+            activateVersion(next.dataset.versionTab, { updateUrl: true });
+            next.focus();
+          }
+        });
+      }`;
+}
+
 function essayPageHtml(artifact, bodyText, sortedArtifacts) {
   const title = artifact.title || "Essay";
   const typeLabel = String(artifact.type || "essay").toUpperCase();
   const isQuote = artifact.type === "quote";
   const listed = formatArtifactDate(artifact.published_at);
-  const article = proseHtmlFromText(bodyText, true) || "<p>—</p>";
-  const disclosure = essayAiDisclosureHtml(artifact.ai_disclosure);
   const quoteClass = isQuote ? " artifact-quote" : "";
   const ariaLabel = isQuote ? "Quote" : "Essay";
   const navHtml = artifactNavHtml(sortedArtifacts, artifact.id);
+  const versions = Array.isArray(artifact.versions) ? artifact.versions.filter((v) => v?.body_path) : [];
+  const hasVersions = versions.length > 0;
+  const defaultVersion = hasVersions ? versions.find((v) => v.default) || versions[0] : null;
+  const defaultVersionId = defaultVersion ? defaultVersion.id : "";
+  const tabsHtml = hasVersions ? essayVersionTabsHtml(versions, defaultVersionId) : "";
+  const contentHtml = hasVersions
+    ? essayVersionPanelsHtml(versions, defaultVersionId, ariaLabel, artifact.ai_disclosure)
+    : `<article aria-label="${ariaLabel}">${proseHtmlFromText(bodyText, true) || "<p>—</p>"}</article>
+            ${essayAiDisclosureHtml(artifact.ai_disclosure)}`;
+  const versionScript = hasVersions ? essayVersionScriptHtml(versions, title, defaultVersionId) : "";
 
   return `<!doctype html>
 <html lang="en">
@@ -109,11 +211,10 @@ function essayPageHtml(artifact, bodyText, sortedArtifacts) {
             <p class="artifact-detail__type">${escapeHtml(typeLabel)}</p>
             <h1 class="about-page__title">${escapeHtml(title)}</h1>
             ${navHtml}
-            <p class="artifact-detail__meta">Listed <code>${escapeHtml(listed)}</code></p>
+            <p class="artifact-detail__meta">Listed <code>${escapeHtml(listed)}</code></p>${tabsHtml ? `\n            ${tabsHtml}` : ""}
           </header>
           <div class="about-page artifact-essay about-page--prose${quoteClass}">
-            <article aria-label="${ariaLabel}">${article}</article>
-            ${disclosure}
+            ${contentHtml}
           </div>
           <p class="artifact-detail__back"><a href="/artifacts/">← Artifacts</a> · <a href="/">Home</a></p>
         </div>
@@ -125,7 +226,7 @@ function essayPageHtml(artifact, bodyText, sortedArtifacts) {
       import { mountSiteFooter } from "/js/site-footer.js";
 
       mountSiteNav(document.getElementById("site-nav"), "artifacts");
-      mountSiteFooter(document.getElementById("site-footer"), { minimal: true });
+      mountSiteFooter(document.getElementById("site-footer"), { minimal: true });${versionScript}
     </script>
   </body>
 </html>
@@ -139,13 +240,15 @@ function main() {
 
   for (const artifact of registry.artifacts || []) {
     if ((artifact.type !== "essay" && artifact.type !== "quote") || !artifact.id) continue;
-    if (!artifact.body_path) continue;
-    const bodyText = readBody(artifact.body_path);
+    const hasVersions = Array.isArray(artifact.versions) && artifact.versions.some((v) => v?.body_path);
+    if (!artifact.body_path && !hasVersions) continue;
+    const bodyText = artifact.body_path ? readBody(artifact.body_path) : "";
     const outDir = path.join(ROOT, "artifacts", artifact.id);
     fs.mkdirSync(outDir, { recursive: true });
     const outPath = path.join(outDir, "index.html");
     fs.writeFileSync(outPath, essayPageHtml(artifact, bodyText, sorted));
-    console.log(`artifacts/${artifact.id}/index.html (static ${artifact.type})`);
+    const tag = hasVersions ? `static ${artifact.type}, ${artifact.versions.length} versions` : `static ${artifact.type}`;
+    console.log(`artifacts/${artifact.id}/index.html (${tag})`);
     count += 1;
   }
 

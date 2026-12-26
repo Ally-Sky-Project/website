@@ -24,9 +24,15 @@ function stackItemHtml(a, variant, i) {
   const type = escapeHtml(artifactTypeLabel(a));
   const date = escapeHtml(formatArtifactDate(publishedAtForListing(a, variant)));
   const latest = i === 0 ? " artifact-stack__item--latest" : "";
+  const versionsSummary =
+    !variant?.label && Array.isArray(a.versions) && a.versions.length > 1
+      ? a.versions.map((v) => v.short_label || v.label || v.id).join(" · ")
+      : "";
   const sub = variant?.label
     ? `<span class="artifact-stack__variant">${escapeHtml(variant.label)}</span>`
-    : "";
+    : versionsSummary
+      ? `<span class="artifact-stack__variant">${escapeHtml(versionsSummary)}</span>`
+      : "";
   const cover = coverUrlForArtifact(a, variant || undefined);
   const thumb = cover
     ? `<span class="artifact-stack__frame"><img class="artifact-stack__cover" src="${escapeHtml(cover)}" alt="" width="9" height="16" loading="lazy" decoding="async" /></span>`

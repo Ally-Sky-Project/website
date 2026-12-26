@@ -311,6 +311,65 @@
   cursor: default;
 }
 
+.artifact-tabs--essay-versions {
+  margin: 0.85rem 0 0;
+}
+
+.artifact-version-note {
+  margin: 0 0 1.4rem;
+  padding: 0.6rem 0.85rem;
+  border-left: 2px solid var(--accent-dim, #5a9ab8);
+  background: var(--panel, #080c11);
+  font-family: var(--mono, "Source Code Pro", ui-monospace, monospace);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--muted, #7a8a9a);
+}
+
+.about-page--prose .artifact-version-note {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 0.85rem;
+  border-left: 2px solid var(--accent-dim, #5a9ab8);
+  font-family: var(--mono, "Source Code Pro", ui-monospace, monospace);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--muted, #7a8a9a);
+}
+
+.about-page--prose .about-page__verse {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.35rem 0 0.35rem 1.05rem;
+  border-left: 2px solid rgba(142, 202, 232, 0.32);
+  color: rgba(232, 238, 244, 0.9);
+  font-style: italic;
+}
+
+.about-page--prose .about-page__verse p {
+  margin: 0;
+  font-size: 10.5pt;
+  line-height: 1.68;
+}
+
+.about-page--prose .about-page__list {
+  margin: 0 0 1.25rem;
+  padding-left: 1.35rem;
+  color: rgba(232, 238, 244, 0.93);
+}
+
+.about-page--prose .about-page__list li {
+  margin: 0 0 0.65rem;
+  font-size: 11pt;
+  line-height: 1.72;
+}
+
+.about-page--prose .about-page__list li:last-child {
+  margin-bottom: 0;
+}
+
+.about-page section.about-disclosure > p + .about-colophon {
+  margin-top: 0.95rem;
+}
+
 .artifact-lyrics {
   white-space: pre-wrap;
   margin: 0 0 1.25rem;
@@ -512,6 +571,7 @@
 
 .artifact-essay .about-disclosure {
   margin-left: 0;
+  margin-bottom: 1.5rem;
 }
 
 .artifact-detail__header--essay h1.about-page__title {

@@ -1,6 +1,66 @@
 {
   "artifacts": [
     {
+      "id": "to-edit-or-not-to-edit",
+      "type": "essay",
+      "title": "To Edit or Not to Edit?",
+      "published_at": "2026-12-26T00:00:00.000Z",
+      "versions": [
+        {
+          "id": "raw",
+          "label": "01 · Raw",
+          "short_label": "Raw",
+          "note": "Unedited human draft (9:54 PM – 11:16 PM). Written straight through without touching backspace—every typo, fat-finger, stray keystroke, and timestamp left exactly as typed.",
+          "body_path": "/artifacts/content/to-edit-or-not-to-edit-raw.txt"
+        },
+        {
+          "id": "grammar",
+          "label": "02 · Grammar-Fixed",
+          "short_label": "Grammar",
+          "default": true,
+          "note": "Grammar and paragraph breaks cleaned up after the session, following the opening rule—every word, tangent, self-correction, and timestamp kept intact.",
+          "body_path": "/artifacts/content/to-edit-or-not-to-edit-human.txt"
+        },
+        {
+          "id": "ai",
+          "label": "03 · AI Polished",
+          "short_label": "AI",
+          "note": "Editor: Gemini Helium · Polished from the raw human draft using the author’s editorial direction (see Notes below).",
+          "body_path": "/artifacts/content/to-edit-or-not-to-edit-ai.txt",
+          "ai_disclosure": {
+            "heading": "Notes",
+            "summary": "Edited by **Gemini Helium** from the raw human draft with the following editorial direction:",
+            "notes": [
+              {
+                "label": "The Opening Direction",
+                "text": "Skip the meta-commentary about typos and the no-backspace rules in the opening paragraphs, and jump straight into the core idea (using the unicycle metaphor to hook into the flow state and turning off the editing mind)."
+              },
+              {
+                "label": "Concrete Metrics for “Poetic Firepower”",
+                "text": "Flesh out the tease from the raw draft by defining the two specific criteria from the author’s LLM experiments: High surprisal voltage (> 5 bits / unique perplexity), keeping wording vivid and unexpected throughout via uncommon verbs, fresh metaphors, and bent phrasing; and High conceptual juxtaposition, jumping consecutively across different semantic worlds (e.g., souls → fish bowls) rather than staying in one literal scene."
+              },
+              {
+                "label": "A Real-World “Trojan Horse” Example",
+                "text": "Supply the lyrics to the original stream-of-consciousness song “Facing West” so the reader could actually experience the pivot—lulling the listener in with familiar folklore before revealing in Verse 2 that the river holds a secret locked up inside."
+              },
+              {
+                "label": "Target Tone & Length",
+                "text": "No word-count limit; preserve the meandering charm, curiosity, and reflective pacing of the original draft rather than compressing it into a hyper-punchy blog post."
+              },
+              {
+                "label": "The Title",
+                "text": "To Edit or Not to Edit?"
+              },
+              {
+                "label": "Closing Phrasing",
+                "text": "Refine the closing neuroscience line to “executive control network” for accuracy and “fade out” to pair with the default mode network “lighting up.”"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "compute-and-you-shall-receive",
       "type": "quote",
       "title": "A thought",

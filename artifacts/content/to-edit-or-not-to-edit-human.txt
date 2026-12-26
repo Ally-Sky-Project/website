@@ -1,0 +1,57 @@
+9:54 PM Have you ever written a text where you were not allowed to stop? You can’t use the escape key. The escape key is the editing mind’s best friend. Only when you are done are you allowed to go back and fix any grammatical errors that you have made. You must not change the text itself. You must also record the start time and the end time. If you take too long, you need to start over. Seems simple enough, doesn’t it?
+
+If you haven’t guessed it already, that’s what I’m doing right now. I gotta tell you, it’s tricky. I want to press that escape so much. It’s like an urge I have just to hit the backspace button. You see, I’ve messed up already. I actually don’t want to press escape; I want to press backspace.
+
+Where am I going with this? I don’t know, but I want to see where it leads. I believe that this could be an interesting way to explore my own consciousness. I didn’t spell that right. In fact, it’s even worse—I fat-fingered it and typed the wrong word.
+
+What I think will be interesting is to see if this is a skill you can develop where you can actually make the stream of consciousness become cohesive. I’m tempted to find out. At least once. For once in my life, I’m going to type an entire essay without thinking about where it is going. But is that true? Didn’t I actually think about this beforehand? I guess I did. I thought about this idea earlier today when I was taking a shower.
+
+All great ideas are born in the shower. I don’t know if that’s true. Probably not true, because “all” is as inclusive as it gets. But surely many great ideas are born in the shower. I’m not sure if this is one of them. But that’s okay, as long as I keep typing.
+
+You got to keep writing to keep the momentum going, or else you will fall off, just like Shannon riding his unicycle. If you stop, you fall off. You need to maintain some speed to keep going. It seems to be the same here. If I pause, I can feel that my brain is trying to work out where all of this is going, and it is struggling. How do you steer a stream of consciousness in a direction that makes it cohesive? Perhaps it is better to just let it do its thing.
+
+I’m imagining that there’s a way to measure how much art is going to impact you before you experience it. I wouldn’t call it an equation, but perhaps more a set of conditions that define desirable principles that will increase the likelihood that someone else will resonate with them as well. I believe that perhaps these principles could be tested by large language models. Perhaps this entire text could be transformed by a large language model into something that is actually interesting, thought-provoking, and pleasant to read.
+
+I think that should be possible because I think that large language models are the closest we have to mimic the conditions, or the symphony, that plays in our own minds every day. After all, the human brain is a prediction machine. It is designed to forecast anything that you plug into its senses, whether that is music, vision, or touch. A large language model is designed to predict, or forecast, the next token, which is like trying to predict the next word in a sentence.
+
+Poetry is an art form that many humans connect with and resonate with. Sometimes there’s just this beautiful flow between the words and the picture our mind creates when reading them. Other times it is the rhythm itself that we experience when reading them. There could also be times where the sentences express ideas that make us pause and feel as if we experience something that we have never experienced before.
+
+From one perspective, we can think of what it is like to have something predictable that’s basically highly repeatable. I guess it doesn’t need to be, but perhaps it better justifies the point. At the extreme end is utter randomness, where nothing is and can ever be predictable. We want to live in, or we want to experience, some happy medium between the two extreme ends.
+
+For example, I could write about something very predictable, like: I woke up at 8 a.m. and then I brushed my teeth, and tomorrow I will do it all again. Great!
+
+I am now going to present the random example: pick a theme. Write down words associated with this theme, and then write each word on a piece of paper. Draw them one by one from a hat. Next, use as few words as possible to connect them. Thinking about this, the fact that I made you pick a theme forces some level of cohesion so that it isn’t quite random. You might be better off building a random word vocabulary with the help of a computer, or collecting random words for a few days before you strung them together. Strictly speaking, you could ask an LLM to do it for you.
+
+The bottom line is, the sentence would be full of surprise in that you can’t predict what’s going to come next, but it’s also not going to be a very pleasant experience because we need some balance between being surprised and not.
+
+The equation—err, I meant the “question”—is whether there’s some desirable structure that makes us enjoy it more. Perhaps a song starts out feeling familiar and cozy in that it is safe in what imagery the lyrics paint. Surely, this song doesn’t stand out in any clear way. It’s also full of rhymes, so you can kind of easily, from context and rhyme structure, pick out what the next word is going to be. Until it pulls the rug out from underneath you. Suddenly the song takes a sharp turn, and that single sentence changes what you thought the song would be about. Is that desirable? Do we enjoy that? Or do we prefer something that’s predictable and safe to stay in that lane?
+
+The questions are strange for me to ask; I feel like they are subjective, as if each one of us will come to a different conclusion. They say that if you try to please everybody, you will end up pleasing nobody. If you write for a select few, you gain an audience who will adore you. But at the price of alienating just as many other people. The rest will ignore you.
+
+I thought about a line in a song you might have heard: “Wish You Were Here.” I asked an LLM to score how surprised it was by each line in the song to see what song—err, I mean line—produced the largest surprise. Can you guess the line that surprised the LLM the most in Pink Floyd’s “Wish You Were Here”?
+
+10:24 need to pause. 10:55 resumes.
+
+The line that carried the largest surprisal factor is also the line that I find the most memorable in the whole song: “We’re just two lost souls swimming in a fish bowl.” The line lulls you in with something safe and familiar, only to hit you with something surprising and thought-provoking.
+
+In my experiments with exploring how LLMs react to songs, this song is such an outlier on what the agent I used to develop the system for called “poetic firepower.” I think that’s when you manage to stay cohesive, high on surprise, and have a strong couplet that hits this quality. I haven’t written anything myself that matches this (no surprise), and I haven’t tried to find any other song that scores so highly, though I haven’t really tried. It’s still a work in progress.
+
+What I find interesting about this song in particular is that it was born out of a stream of consciousness. A 12-string guitar playing that sounded interesting enough that it was worth recording. Then the lyrics came about in an hour or so, if I got my facts straight. You have an hour to write a song, and that’s what you write? I wish I could write that. Then perhaps it is not surprising that I want to write songs that are born out of the stream of consciousness, but that manage to carry that “poetic firepower.”
+
+I also want to write Trojan horse songs. What’s that, you ask? Remember earlier when we talked about songs that lull you into feeling safe and familiar, only to hit you with a line that pulls the rug out from underneath you? That’s what I mean.
+
+What’s interesting about it is that I have never thought of writing a song with that quality. It just so happened that when I was analyzing my writing with some of the LLM analysis tooling that was put together, this quality is what got discovered in at least two of them. Both the songs in question were born out of my own stream-of-consciousness writing. Hence, that explains why I didn’t try to put the sentences there; they just emerged with that Trojan horse quality because that is what I felt like singing at the time. I didn’t really think about what I was doing.
+
+That’s interesting to me. And that’s what I enjoy about stepping into the stream of consciousness: you never know what you are going to discover or where it is going to take you. Sometimes it is mundane, plain, dumb, and quite embarrassing. Other times you are amazed at what came out.
+
+To me, when I have those moments where I can’t believe I wrote it, that is where I recall the experience as if I didn’t write it. I just downloaded it. The song was already there, just waiting for me to be a conduit and tune into the surrounding consciousness that is just there, and to download it.
+
+What I find liberating about the stream-of-consciousness writing style is that because you need to create something before you can fully grasp what you are doing, once you are done, regardless of how awkward, embarrassing, or whatever it is, it doesn’t matter, because you can kind of say it wasn’t me who wrote this. I don’t feel like I can take credit for it. It’s strange in that way. The reality is that once you are done pulling out whatever came out, you get to decide if you want to keep it as is or edit it.
+
+As you may have guessed by now, I’m trying to resist the urge to edit. Just observe and not judge. I spend my waking days editing, criticizing, worrying, until it drives me numb. What if there’s one—just one—activity where the goal is not to painstakingly edit something until I feel like it’s good enough to survive my editing mind, or multiple editing minds, but it’s simply the raw and unfiltered voice of my subconscious on the page?
+
+How many have ventured into the depths of their own subconscious, to dare share what it can do without letting the editing mind step in and change it, and only let those ideas, thoughts, or even words survive that feel acceptable after eons of deliberation? We have the technology to edit our work beyond perfection. So why not go in the other direction? Explore the source that provides the initial spark of creativity. How far can you go? What can you create if you simply practice switching off the editing mind?
+
+The executive network powers down as the default mode network lights up. It’s waiting for you to explore it with whatever means you desire. Perhaps it is with the aid of technology that can measure your brainwaves, perhaps it is with LLMs that can show their level of surprise at your creations, or perhaps it is just you and pencil and paper in the dark.
+
+11:16 pm

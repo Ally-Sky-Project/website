@@ -1,0 +1,50 @@
+I wrote the first draft of this essay without touching the backspace key. No escape key, no editing, no second-guessing—just a start time, an end time, and the rule that you have to keep moving until you’re done. You have to keep writing to keep the momentum going, or else you fall off, just like Shannon riding his unicycle. If you pause, you can feel the brain immediately scrambling to figure out where everything is going, and it struggles. So maybe the better question isn’t how to steer a stream of consciousness, but how to stop getting in its way.
+
+I’ve been imagining whether there’s a way to measure how much art is going to impact you before you experience it. I wouldn’t call it an equation—more a set of conditions that make it more likely someone will resonate with a piece. And I think large language models (LLMs) are strangely well-suited to help explore those conditions, because LLMs are the closest thing we have to mimicking the symphony playing in our own minds every day. After all, the human brain is a prediction machine, constantly forecasting whatever you plug into its senses—music, vision, touch. An LLM does the same thing with language, predicting the next token the way we anticipate the next word in a sentence.
+
+When you think about art through that lens, two extremes appear. On one end is pure predictability: I woke up at 8 a.m., brushed my teeth, and tomorrow I’ll do it all again. Safe, repeatable, forgettable. On the other end is utter randomness—collecting random words from a computer and stringing them together with no thread connecting them. It’s full of surprise, sure, because you can never predict what comes next, but it isn’t a pleasant experience. As listeners and readers, we want a happy medium.
+
+The real question is whether there’s a desirable structure for that balance. Imagine a song that starts out feeling familiar and cozy—safe imagery, predictable rhymes, easy to guess where the next line is going—until it pulls the rug out from underneath you. Suddenly it takes a sharp turn, and a single sentence changes what you thought the entire song was about.
+
+Of course, that raises a subjective question: do we actually enjoy having the rug pulled out, or do we prefer staying in the safe, predictable lane? They say if you try to please everybody, you’ll end up pleasing nobody. If you write for a select few, you gain an audience who will adore you—at the price of alienating just as many others. The rest will ignore you.
+
+Still, I wanted to test it. I asked an LLM to score how surprised it was by each line of Pink Floyd’s “Wish You Were Here.” Can you guess which line produced the largest surprise?
+
+> “We’re just two lost souls swimming in a fish bowl.”
+
+It’s the same line I find most memorable in the whole song. It lulls you in with something safe and familiar, then hits you with something unexpected and thought-provoking. In my experiments exploring how LLMs react to lyrics, “Wish You Were Here” is a massive outlier on a metric my system calls poetic firepower. To hit high poetic firepower, a song needs two things working together:
+
+- **High surprisal voltage** (greater than 5 bits / unique perplexity), meaning the wording itself stays vivid and unexpected throughout—uncommon verbs, fresh metaphors, bent phrasing—rather than saving all its surprise for one line.
+- **High conceptual juxtaposition**, where consecutive ideas keep jumping across different semantic worlds (souls → fish bowls) instead of staying parked in one literal scene.
+
+I haven’t written anything myself that matches “Wish You Were Here” (no surprise there), and the system is still a work in progress. What fascinates me most, though, is that Pink Floyd’s song was born out of a stream of consciousness—a 12-string guitar riff worth recording, followed by lyrics written in about an hour. You get an hour to write a song, and that’s what comes out?
+
+Naturally, that made me want to write songs born from the stream of consciousness that carry some of that same poetic firepower—and what I’ve started calling Trojan horse songs. That’s a song that lulls you into feeling safe and familiar, only to slip in a line that pulls the rug out from underneath you.
+
+What’s funny is that I never set out to write a Trojan horse. When I ran some of my own stream-of-consciousness lyrics through the LLM analysis tooling, that exact quality surfaced in at least two of them. One of them is a song I wrote called “Facing West.”
+
+It opens in familiar, mythic folklore territory:
+
+| I heard the story of the river that runs
+| It’s the one that’s as ancient as time
+| It starts so long ago
+| It’s hard to know
+| They say it is a lost tale
+| A story waiting to be found
+
+The chorus keeps that wide, incantatory feeling going—“The river that runs to the East / That everybody’s waiting to see”—until the second verse quietly flips the whole premise on its head:
+
+| The river that runs
+| They say it is hidden from us
+| A secret it has
+| Locked up inside
+
+That sudden reveal—that the river holds a secret—was what massively spiked the LLM’s surprise. I didn’t engineer that twist. It just emerged because that’s what I felt like singing in the moment. I wasn’t thinking about what I was doing.
+
+That’s what keeps pulling me back to stream-of-consciousness writing: you never know what you’re going to discover or where it will take you. Sometimes it’s mundane, plain, dumb, or embarrassing. Other times you’re amazed at what comes out. When those moments happen, it genuinely doesn’t feel like I wrote it—it feels like I downloaded it, as if the song were already out there waiting for a conduit.
+
+There’s something deeply liberating about that. Because you have to create the thing before you can fully grasp what you’re doing, you can’t really be judged for it—and you don’t even feel like you can take full credit. Once it’s on the page, you still get to decide whether to keep it as is or edit it.
+
+I spend my waking days editing, criticizing, and worrying until it drives me numb. What if there’s one—just one—activity where the goal isn’t to painstakingly polish something until it survives my editing mind, or someone else’s editing mind, but simply to let the raw, unfiltered voice of the subconscious sit on the page?
+
+We have the technology to edit our work beyond perfection. So why not go in the other direction? Explore the source that provides the initial spark of creativity. How far can you go? What can you create if you practice switching off the editing mind—letting the executive control network fade out while the default mode network lights up? It’s waiting to be explored with whatever means you choose: technology that measures your brainwaves, LLMs that show their surprise at your creations, or just you, a pencil, and paper in the dark.

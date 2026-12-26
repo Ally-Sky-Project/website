@@ -56,6 +56,33 @@ function attributionHtmlFromBlock(trimmed) {
   return `<p class="about-page__attribution">${inlineProseHtml(para)}</p>`;
 }
 
+function verseHtmlFromBlock(trimmed) {
+  const lines = trimmed.split("\n");
+  if (!lines.every((line) => line.trim() === "" || line.startsWith("|"))) {
+    return null;
+  }
+  const inner = lines
+    .map((line) => line.replace(/^\|\s?/, "").trim())
+    .filter(Boolean)
+    .map((line) => inlineProseHtml(line))
+    .join("<br />");
+  if (!inner) return null;
+  return `<blockquote class="about-page__verse"><p>${inner}</p></blockquote>`;
+}
+
+function unorderedListHtml(trimmed) {
+  const lines = trimmed
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (!lines.length || !lines.every((line) => /^[-*]\s+/.test(line))) return null;
+  const items = lines.map((line) => {
+    const body = line.replace(/^[-*]\s+/, "");
+    return `<li>${inlineProseHtml(body)}</li>`;
+  });
+  return `<ul class="about-page__list">${items.join("")}</ul>`;
+}
+
 function referencesListHtml(trimmed) {
   const lines = trimmed
     .split("\n")
@@ -70,12 +97,36 @@ function referencesListHtml(trimmed) {
   return `<ol class="about-page__references">${items.join("")}</ol>`;
 }
 
-export function essayAiDisclosureHtml(text) {
-  const t = String(text || "").trim();
-  if (!t) return "";
-  return `<section class="about-disclosure" aria-labelledby="artifact-ai-disclosure">
+export function essayAiDisclosureHtml(disclosure) {
+  if (!disclosure) return "";
+  if (typeof disclosure === "string") {
+    const t = disclosure.trim();
+    if (!t) return "";
+    return `<section class="about-disclosure" aria-labelledby="artifact-ai-disclosure">
     <h2 id="artifact-ai-disclosure">AI Disclosure</h2>
     <p>${escapeHtml(t)}</p>
+  </section>`;
+  }
+  const parts = [];
+  if (disclosure.summary) {
+    parts.push(`<p>${inlineProseHtml(disclosure.summary)}</p>`);
+  }
+  const notes = Array.isArray(disclosure.notes) ? disclosure.notes : [];
+  if (notes.length) {
+    const items = notes
+      .map((n) => {
+        const label = n.label ? `<strong>${escapeHtml(n.label)}:</strong> ` : "";
+        return `<li>${label}${inlineProseHtml(n.text || "")}</li>`;
+      })
+      .join("");
+    parts.push(`<ul class="about-colophon">${items}</ul>`);
+  }
+  if (!parts.length) return "";
+  const heading = disclosure.heading || "AI Disclosure";
+  const headingId = `artifact-${heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "notes"}`;
+  return `<section class="about-disclosure" aria-labelledby="${escapeHtml(headingId)}">
+    <h2 id="${escapeHtml(headingId)}">${escapeHtml(heading)}</h2>
+    ${parts.join("\n    ")}
   </section>`;
 }
 
@@ -94,8 +145,12 @@ export function proseHtmlFromText(raw, aboutStyle = false) {
           title.toLowerCase() === "references" ? ' id="references"' : "";
         return `<h2${id}>${escapeHtml(title)}</h2>`;
       }
+      const verse = verseHtmlFromBlock(trimmed);
+      if (verse) return verse;
       const quote = blockquoteHtmlFromBlock(trimmed);
       if (quote) return quote;
+      const ulist = unorderedListHtml(trimmed);
+      if (ulist) return ulist;
       const refs = referencesListHtml(trimmed);
       if (refs) return refs;
       const attribution = attributionHtmlFromBlock(trimmed);

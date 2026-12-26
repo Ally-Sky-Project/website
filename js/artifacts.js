@@ -759,9 +759,15 @@ export async function mountArtifactsRegistry(root) {
       const title = escapeHtml(a.title || "Untitled");
       const type = escapeHtml(artifactTypeLabel(a));
       const date = escapeHtml(formatArtifactDate(publishedAtForListing(a, variant)));
+      const versionsSummary =
+        !variant?.label && Array.isArray(a.versions) && a.versions.length > 1
+          ? a.versions.map((v) => v.short_label || v.label || v.id).join(" · ")
+          : "";
       const variantNote = variant?.label
         ? `<span class="artifact-card__variants">${escapeHtml(variant.label)}</span>`
-        : "";
+        : versionsSummary
+          ? `<span class="artifact-card__variants">${escapeHtml(versionsSummary)}</span>`
+          : "";
       const cover = coverUrlForArtifact(a, variant || undefined);
       const coverLink = pageHref;
       const coverHtml = cover

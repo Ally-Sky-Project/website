@@ -169,7 +169,7 @@ export function mountHomeTerminal(root) {
       }
 
       const lines = [
-        `<a href="/artifacts/">artifacts/</a>      essays, tracks, lenses &amp; transmissions/ (${artifacts.length} items + ${releases.length} slots)`,
+        `<a href="/artifacts/">artifacts/</a>      essays, music &amp; more (${artifacts.length} items + ${releases.length} slots)`,
         `<a href="/about/">README</a>          about this project`,
         `<a href="/feed.xml">feed.xml</a>        atom syndication`,
       ];
@@ -182,7 +182,7 @@ export function mountHomeTerminal(root) {
       if (!f || f === "motd") {
         appendLog(
           line,
-          "The Ally Sky Project — science fiction across narrative, music, visual art, and interactive design.",
+          "The Ally Sky Project — Exploring consciousness through art and AI.",
         );
         return;
       }
